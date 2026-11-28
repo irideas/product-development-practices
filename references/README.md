@@ -8,6 +8,7 @@
 - [DeepSeek Harness：RFC 更换引用入口](deepseek-harness-extension-table-move.md)与[两个 App 的共享包声明](deepseek-harness-shared-ui-package.md)：从仓库读原义、身份与声明。后一原件还可用于[梳理实施待查的实际消费者](deepseek-harness-consumer-declarations.md)，是同一静态材料的不同工作角度，不增加一组运行证据。
 - [CPython 文档侧栏从用户问题到固定源码](cpython-doc-source-links.md)：追实际问题与变更，不推项目采用 Scrum 或已正式接受。
 - [CPython 分数近似：实现变化后复验同一承诺](cpython-fraction-limit-verification.md)：用真实公开库源码做隔离正反复验，区分有限输入、观测关系和实现证明；不是线上缺陷。
+- [pip：把一个本地文件命令做成可复验步骤](pip-cli-behavior-verification.md)：用真实 CLI 完成默认、指定和非法算法三条路径；只验证 `hash`，不签设施整轮维护。
 - [Carer’s Allowance：研究如何检查雇佣问题](carers-allowance-employment-questions.md)：区分研究发现和实际成效。
 - [英国 GDS 的键盘监测与定点复检](gds-keyboard-accessibility-monitoring.md)：看实际入口、观察面与范围，不推全站或全用户群。
 
