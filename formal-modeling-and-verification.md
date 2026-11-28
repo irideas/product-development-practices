@@ -28,7 +28,7 @@
 - **设计还没有实现。** 写需要解决的状态顺序、可能坏路径、保护的承诺及建模边界；检查若获准，只说明有限设计模型允许什么。把实现必须维持的动作关系交给设计和开发，留后续的源码对应责任。
 - **已有实现，但没有检查能守住这条承诺。** 建立这个项目可反复运行的检查，交给下一位可独立使用的项目本地验证入口。看[项目建设和维护技能](skills/manage-formal-verification/SKILL.md)的建设路线。
 - **已有项目检查，当前代码、承诺或环境可能使它过时。** 先保原证，按实际变化重新对准。用同一[项目建设和维护技能](skills/manage-formal-verification/SKILL.md)的维护路线。
-- **仅收到过去的模型结果或图。** 用[只读结果解释](skills/interpret-formal-verification/SKILL.md)辨对象、范围、反例及缺项，不产生新的执行、安装或同步记录。若只给状态图、没有同轮检查记录，就只解释图面，不能判检查结论。工具支持和运行许可另核。
+- **仅解释已有验证结果。** TLA+ 模型检查（含 TLC、Statechart）用[解释已有 TLA+ 模型检查记录](skills/interpret-formal-verification/SKILL.md)辨对象、范围、反例及缺项；只给状态图就只解释图面，不判检查结论。Lean 证明、SMT 求解或直接代码验证的旧结果，按原方法的前提、覆盖和实际输出，用[只读回执](assets/templates/formal-verification-work-record.md#只读解释结果)记录可证与未证，不套用 TLC 的初态或轨迹判法。两条路都不运行工具、不安装、不更新同步点。
 
 ## 规范条例
 
@@ -86,6 +86,6 @@
 
 方法出处（只供追溯）：[PSTACK 建立形式化验证](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/create-formal-verification-skill/SKILL.md#L11-L43)和[维护已用的验证](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/maintain-formal-verification-skill/SKILL.md#L11-L58)。上述两条做法已给判断、输入与交件；不需要下载原脚本，也不复用它们的本地权限。
 
-- 用[两阶段提交案例](references/two-phase-commit-formal-verification.md)和两对固定模型／配置，练习核唯一守卫差异、原反例及边界；[同包空覆盖回执](skills/interpret-formal-verification/references/empty-coverage-readback.md)是另一组上游案例，不混证。用[当前规则的纸面对照](references/current-rules-paper-contrast.md)核真实项目应设计的开始、权限和控制，再用[只读结果解释技能](skills/interpret-formal-verification/SKILL.md)回交可证范围。这两件上游案例在这里提供确切出处和可核的静态材料，不含两例的完整原始运行日志或执行工具，不能作为采用项目本次运行的证据。实际工作仍按授权取得相应原件。
+- 用[两阶段提交案例](references/two-phase-commit-formal-verification.md)和两对固定模型／配置，练习核唯一守卫差异、原反例及边界；[同包空覆盖回执](skills/interpret-formal-verification/references/empty-coverage-readback.md)是另一组上游案例，不混证。可用[解释已有 TLA+ 模型检查记录](skills/interpret-formal-verification/SKILL.md)回交两例可证范围。仓内有出处和可核的静态材料，但没有两例完整的原始运行日志或执行工具，不能作为采用项目本次运行的证据。[当前规则的纸面对照](references/current-rules-paper-contrast.md)则用于核实际项目应设计的开始、权限和控制，不是模型检查结果。
 - [真实 CPython 函数案例](references/cpython-fraction-limit-verification.md)另展示同一性质怎样在真实代码两版之间实际重验和更新同步。案例只对平局选择做了能抓错的目标破坏；上限、归约和最近误差另有固定域正常检查，未分别证明故障检出能力。TLC 检查的是来自函数的固定有限观测关系，不是函数内部语义或无界证明；仓库不因有案例而拥有任意项目的运行能力。
 - 采用项目获准实施后，按实际路线交检查入口和输入、工具版本与依赖、原结果、适用的反证与试改时的撤销、当前实现对应及同步提交；采用状态模型才附模型和配置，采用证明则附证明及明确前提。缺一项只阻相依动作，不耽搁有证的纸面判断。本稿返回性质、假设、反例和映射差额；Scrum、系统设计、智能体编排和测试分别消费它，不签产品测试、性能、公开或正式采用。
