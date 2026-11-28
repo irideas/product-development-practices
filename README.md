@@ -2,12 +2,23 @@
 
 > **V6 送审中**
 
-一套产品研发的规范与实践，面向承担研发工作的 Agent。先认这次要交的结果、实际对象和获准范围：问做法、查一次、做一项改动或接下在办工作，入口不一样。可先从下文或[技能索引](skills/README.md)找路；作决定或动手前，读适用主稿、项目已经采用的约定和实际输入。遇到共同用词，再查[共用术语](shared-terminology.md)；教学例不给真实权限。
+一套面向研发 Agent 的工作手册。先看要交的是一个答案、一份约定、一处改动，还是接下正在做的事；从对应的主稿或技能进入，再读项目自己的输入、规则和授权。
+
+## 先走一遍：不复制文档源文件，保留侧栏链接
+
+[CPython 的文档侧栏改动](references/cpython-doc-source-links.md)是一个实际例子。读者想从正在看的页面找到相应版本的文档源文件；构建也不必再复制一份。
+
+1. **定结果。** 分开两件要验的事：构建产物不再复制文档源文件；当前版本的页面仍显示侧栏链接，并指向正确分支。
+2. **做改动。** 为让链接在停复制后仍能显示，改用[页面是否提供来源后缀信息](https://github.com/python/cpython/blob/5601e1ec3b5b4b94f189f8a457eea445cda6be45/Doc/tools/templates/customsourcelink.html#L1-L34)判断侧栏显示，不再依赖本地文档源副本。构建把当版分支交给侧栏生成链接。案例能追到问题和合入后的配置与模板。
+3. **交到可核。** 如果委托还要确认实际交付，从指定构建的文件清单核第一件；从对应版本和语种的实际页面核侧栏是否出现、链接是否指对。本案有配置、模板与合入记录，没有那次构建实物或读者所见。
+
+自己的明确、获准的小改可直接照相关做法走。若这次需要先把一项独立交件说清，进入[工作项契约](scrum.md#work-item-contract)固定结果、范围和验点；不采用 Scrum 或没排 Sprint 也可用。团队已采用 Scrum、要安排本轮目标和反馈时，才走[Scrum 活动](scrum.md#scrum-practice)。
 
 - [技能索引](skills/README.md)：按交件及停止条件找技能。
-- [案例索引](references/README.md)：真实案例与受控练习分别找，案例不能替代主题主稿。
-- [首次选路](assets/examples/pr-follow-up-and-first-use.md#first-read-only-route)：解释、只读查询和限定实施怎样选。
-- [本合集编制与核对约定](AGENTS.md)：编制、修订或核对本合集时使用，不是采用项目开工或审核的前置。
+- [案例与练习](references/README.md)：真实工程、公开模型与历史观察、纸面练习，分别找。
+- [怎样选一条 PR 委托](assets/examples/pr-follow-up-and-first-use.md#first-read-only-route)：问方法、只查一次和受托处理分别怎样做。
+- [本合集编制与核对约定](AGENTS.md)：编制、修订或核对本合集时用。
+- [材料许可](#material-permissions)：准备复制、改编或分发时，从相应材料查。
 
 ## 从产品目标到可验变化
 
@@ -20,11 +31,18 @@
 
 ## 组织研发工作并保留依据
 
-- [Scrum](scrum.md)：用一轮可用成果和反馈推进产品目标；需要独立工作项时也可[只取本合集的契约做法](scrum.md#work-item-contract)，不补 Sprint 或额外审批。
-- [智能体编排与接续](agent-orchestration-and-resumption.md)：确有分工、依赖、共享写或需接回已有工作才用相应路线；项目采用工作项时读取其适用修订，不为独立小改增设流程。
+- [工作项契约](scrum.md#work-item-contract)与 [Scrum 活动](scrum.md#scrum-practice)：前者约定一项工作的交件与验点，后者用 Sprint 推进共同目标。契约在同一篇维护，两条入口不要求一道采用。
+- [智能体编排与接续](agent-orchestration-and-resumption.md)：按真实依赖分工、处理共享写或接续；工作受契约约束时读取其适用修订。
 - [Repository（仓库）](repository.md)：建立仓库的阅读和工作入口，或只读接手已有仓；核仓库、差异、真实制品与接收副本。入口编制不等于创建托管仓、初始化、首次提交或发布。
 - [工程文档](engineering-documents.md)：按需求、架构、接口、操作与恢复等文种写给真实使用者；文稿准确表达既有决定，不替产品或架构作决定。
 - [Agent Notes](agent-notes.md)：保留长期有效的技术决定及理由，按实际范围和结果维护或判断归档。
 - [技能编制与维护](skills-authoring-and-maintenance.md)：判断是否应成包，编写入口与随件，核实际发现、加载和工作结果；只有合适条件才另作盲评。
 
-例如受托交一个可打开的阅读包：要澄清完整可读的结果，用需求与架构；要求实现已明确的行为，用功能实现并按实际入口验证；要查接收端拿到的那份制品，用 Repository 和相称测试。只问做法不启动执行；获准的独立小改不需要额外工作项，项目已有门槛则照行。只有实际需要分工、按依赖排序、共同写入或接续时，才用对应的编排做法。相似名称的练习不是同一真实对象。
+遇到跨篇共用的词，查[共用术语](shared-terminology.md)。
+
+<a id="material-permissions"></a>
+## 材料许可
+
+这个版本没有覆盖全仓的统一许可声明。复制、改编或分发前，按具体材料的许可及署名核适用范围；若找不到覆盖该材料的许可或其他授权，不把公开可读或别的文件的许可当作授权。
+
+仓内已有单项入口：[两阶段提交模型的许可与署名](assets/examples/two-phase-commit-model-check/README.md)、[arc42 模板的来源与许可](skills/write-architecture-description/references/template-origins.md)、[HtmlSanityCheck 改编](references/htmlsanitycheck-architecture-choices.md)和 [Traffic Pursuit Unit 改编](references/traffic-pursuit-runtime-view.md)的原许可说明。这些说明各管其列明的材料，不覆盖本合集其他主稿、模板或技能。

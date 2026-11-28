@@ -12,4 +12,4 @@ description: 把有独立交件的真实委托编成技能候选，或依据已�
 3. 给正确使用的委托、无需用该技能仍可正确完成的近邻，以及必须停的异常或越权条件，能内联就不另设资源。交件确需重复填写或按相同结构复用时，才附可直接填写的空模板及相称的已填示例。工具只有确定前提及权限才交可运行件，写输入输出、依赖、重跑与副作用。固定义务用结构或静态判断；主观判断给专业依据。
 4. 按正常和近邻请求实际读入口与适用随件做纸面对照，固定版本、原据和所做范围，交候选与独立验法。修订只补有证差异并写要保的旧能力和复验；未获准使用相应工具或宿主，就交未证，不扩大到真正业务运行、发布或安装。独立审查另有非作者。
 
-看承载决定时，对照[预推并入既有工作的一支](references/pre-push-skill-design.md)和[用已存在的运行与恢复包走通建设正路](references/pre-push-skill-design.md#recovery-positive)。两组的题设不是执行授权。
+要从零编制，见[从委托到一文件候选与可用口径卡](references/metric-comparability-skill-design.md)。存在原承载时，对照[目标核查并入既有预推](references/pre-push-skill-design.md)和[复用已有运行与恢复包](references/pre-push-skill-design.md#recovery-positive)。这些题设不是安装或执行授权。
