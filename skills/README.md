@@ -5,7 +5,8 @@
 ## 组织工作、看仓库和保留理由
 
 - [起草或修订工作项契约](draft-work-item-contract/SKILL.md)：给唯一权威实例的拟行范围、效力、交件与验点；不代采用、开工或接受。
-- [判断按工作项开始的运行能否接续](assess-agent-run-resumption/SKILL.md)：只读核已有工作项绑定、控制、停证和相依写，交首步或停点。项目不按工作项运行，或只问上次做到哪，走[智能体编排与接续](../agent-orchestration-and-resumption.md#choose-an-actual-task)，不补造契约。
+- [接回已有工作（主稿路线）](../agent-orchestration-and-resumption.md#resume-existing-work)：从真实轨迹、工作区和成果恢复目标、已做与剩余，选择下面已有的实现、诊断或验证入口，在本次权限内继续。普通工作项也走这条，不补造运行控制协议；只读委托止于回顾或判断。
+- [判定受控运行能否接续](assess-agent-run-resumption/SKILL.md)：仅在实际采用契约绑定和对应控制关系时，只读核绑定、控制、停证和相依写，交首步或停点；这项窄判断不代替上面的工作内容恢复。
 - [建立仓库入口或只读接手](prepare-repository-entry/SKILL.md)：交阅读／工作入口，判当前仓库实际版本和冲突；不创建托管仓或执行初始化。
 - [完整预推检查](pre-push-checks/SKILL.md)：实际已改且本次明确拟推才核目标、差异、影响与证据；不推送。
 - [编写拉取请求说明](write-pull-request-description/SKILL.md)：为实际拟交差异写评审正文；不自动开 PR、回复或合入。
@@ -18,6 +19,7 @@
 
 - [澄清产品目标与需求](clarify-product-requirement/SKILL.md)：交可区分问题、目标、需求及待决定的原据；不写已经定案的外部文种。
 - [比较同一行为承诺的两套设计](compare-behavior-designs/SKILL.md)：固定同样约定，比较真实备选的成立条件、影响与反例；既定设计的一次失败不触发双方案比较。
+- [只审差异的实际影响（主稿路线）](../feature-development-and-refactoring.md#change-impact-review)：交会破坏什么、哪些风险已经排除、哪项仍未证，不因此接手实现或推送。
 - [实现已采用的功能](implement-verified-feature/SKILL.md)：落实确有授权的新行为，分开新增与保留、逐段交实际证据；委托只读时只交判断，不改实物。
 - [按旧行为重构](refactor-with-behavior-evidence/SKILL.md)：钉住旧行为，改结构并证同条件等价；独立升级的旧消费者另按兼容过渡。
 - [设计行为测试并判读证据](design-behavior-tests/SKILL.md)：交能判错的用例，获准才从真入口执行；不为此另建项目设施或代接受。
