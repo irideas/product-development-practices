@@ -18,7 +18,7 @@
 
 - [澄清产品目标与需求](clarify-product-requirement/SKILL.md)：交可区分问题、目标、需求及待决定的原据；不写已经定案的外部文种。
 - [比较同一行为承诺的两套设计](compare-behavior-designs/SKILL.md)：固定同样约定，比较真实备选的成立条件、影响与反例；既定设计的一次失败不触发双方案比较。
-- [实现已采用的功能](implement-verified-feature/SKILL.md)：落实确有授权的新行为，分开新增与保留、逐段交实际证据；只读不改。
+- [实现已采用的功能](implement-verified-feature/SKILL.md)：落实确有授权的新行为，分开新增与保留、逐段交实际证据；委托只读时只交判断，不改实物。
 - [按旧行为重构](refactor-with-behavior-evidence/SKILL.md)：钉住旧行为，改结构并证同条件等价；独立升级的旧消费者另按兼容过渡。
 - [设计行为测试并判读证据](design-behavior-tests/SKILL.md)：交能判错的用例，获准才从真入口执行；不为此另建项目设施或代接受。
 - [建立或维护项目行为验证设施](manage-behavior-test-facility/SKILL.md)：交可复用的驱动、地图、实驱及清理取证；不借维护改产品。
