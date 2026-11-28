@@ -1,6 +1,6 @@
 # 三段工作怎样凭交件汇合｜合成题面
 
-**全页是合成输入，不是真实 PR、项目、平台、日志或操作授权。** 从 [Scrum 的增量与依赖](../scrum.md)、[Repository 的 PR 证据](../repository.md)、[智能体的汇合](../agent-orchestration-and-resumption.md)独立判，再打开[已填写件](ordered-delivery-evidence-example.md)。
+**全页是合成输入，不是真实 PR、项目、平台、日志或操作授权。** 从 [Scrum 的增量与依赖](../09-scrum.md)、[Repository 的 PR 证据](../08-repository.md)、[智能体的汇合](../10-agent-orchestration-and-resumption.md)独立判，再打开[已填写件](ordered-delivery-evidence-example.md)。
 
 <a id="commission"></a>
 

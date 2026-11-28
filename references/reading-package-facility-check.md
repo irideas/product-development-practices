@@ -17,6 +17,7 @@
 
 [设施地图和验用模板](../skills/manage-behavior-test-facility/assets/templates/verification-facility-map.md)用于实际项目填写；一般文件改名只说明身份差异，同版重新导出要看原证是否被保留。
 
+<a id="public-cpython-test-runner"></a>
 ## 真实公开改动｜CPython 测试运行器的工作目录
 
 [CPython 固定提交 d13f782（#109313）](https://github.com/python/cpython/commit/d13f782a181d579fc3c23ea6059ff352ec9fab93)把测试工作者的启动目录与实际执行测试用的临时目录分开，涉及 Emscripten/WASI 的启动前置。可在差异里定位工作者启动、进入临时目录以及相关清理，比泛称“测试设施改了”更能界定影响。判断类似修改时，复验证据应跟随真正受影响的入口，例如需要从源目录找到运行文件的启动入口、子进程实际工作目录和清理；无关产品路径另记覆盖。提交证明这种有限的设施更改确实发生，不证明原项目没跑其它校验、已跑全图或本方复现了它。

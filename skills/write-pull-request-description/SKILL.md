@@ -12,4 +12,4 @@ description: 从实际 PR 或固定拟交差异写评审说明、定点替换或
 3. 每项检查标实际对象、条件、命令或观察入口、预期、结果及证物。绿勾、跳过、待运行、未证和失败分别交；基底或依赖变后只保仍有效通道，不能把先前行为证原样堆入。
 4. 用[PR 说明模板](assets/templates/pull-request.md)交可贴全文或替换段及所保句；只问差异到此停。发请求、改平台正文、答外部意见、合入、发布均要对应授权，不从这个任务获得。
 
-先读[合成的当前 PR 原料](references/reader-pr-input.md)独立分开接口、实际行为和未证，再对照[可贴的完整说明](references/reader-pr-filled.md)。
+真实写作只用当前 PR 的实际固定差异与证据。首次练习可用[本包独立题料](references/reader-pr-input.md)分辨接口、使用结果和未证，再看[完整说明填例](references/reader-pr-filled.md)；题料与预推练习不是同一候选，不作本次 PR 的实证。

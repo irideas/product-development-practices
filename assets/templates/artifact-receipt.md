@@ -9,4 +9,4 @@
 
 **案：** Writer 收件可读，Reader 只知发出，则 Writer 已证、Reader 未证；若实际读到 Reader 副本缺必需的验点模板，Reader 未达。缺一个不参与方法的追溯链接， 不能当作缺必要模板；必要模板被同名 main 链接替换不是同一固定资源。
 
-直接从[三类接收快照与原料](../examples/receipt-fixtures/input.md)试填，再看已填回件。
+填写实际收件时只用本次获准读取的源、发出与接收原件。要练习区分未证、必需件缺失和可选出处缺失，再用[三类接收快照](../examples/receipt-fixtures/input.md)试填；练习与本次真实回件分开。
