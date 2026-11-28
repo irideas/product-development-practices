@@ -11,7 +11,12 @@
 - **审一份差异会影响什么。** 走[变更影响分析](feature-development-and-refactoring.md#change-impact-review)，找到可能被破坏的承诺及其机制；只做影响判断不等于接手实现或跟踪 PR。
 - **接着往下做。** 从[普通接续](agent-orchestration-and-resumption.md#resume-existing-work)找回上一轮目标、实际成果和剩余工作，遇共享写、未明外部效果、控制移交，或项目已有分阶段生效、版本并存的约定，才核对应条件。
 
-PSTACK 是本合集的方法基准。各篇先给可普遍采用的做法；标明「采用 PSTACK 原法」的段落给在项目已明确采用该工作方法时需要兑现的完整条件。到本项目的工作入口、贡献约定或具体委托查采用了哪项及其范围。只读了这套手册、用了相同工具，不能据此认定项目已采用某项原法。条件取不到、而项目确实要求该原法时，按未证报告，不以普通路径宣称原法完成。
+**按工作需要取用，不一次启用整本。** 项目可以采用一篇主题、一种完整做法或一条适用规则，本次明确委托也可以直接引用具体要求。从项目工作入口、贡献约定或当前委托核已有采用范围；已有生效要求仍约束本次工作，不能靠另选条目降低门槛。选择看本次结果、真实依赖和风险，以及已有权限与实际能力，不因来源名气额外增加步骤。
+
+PSTACK 是本合集的方法基准。各篇先给可普遍采用的做法；明确采用原法时，兑现该方法对应的条件。只承接验证、交回或其它部分，就只报告该部分结果，不以普通路径或局部符合宣称完整原法完成。方法可读也不证明本项目已有工具、权限或真实运行结果。
+
+- **独立的小改，要尽快得到可核结果。** 下文的 CPython 文档侧栏案例从两个读者可见结果选检查；这类工作可直接用实现与相称验证做法，不必为使用本合集启动 Sprint、PR 栈或多名验证者。收益是把检查用在这次真实改变上；项目已有的评审或平台门槛仍照常执行。
+- **真实依赖的 PR 栈，要防止缺底层或错用旧证。** 项目选用 [PSTACK Shipping 路线](repository.md#明确采用-pstack-shipping-时从独立验证到合格段落地)，就按父基底与当前头做独立验证、只推进连续合格段，并核每次真实落点。它解决上层已绿但下层未证、迁移后旧判定不再适用的问题；代价是实际独立验证资源、同版平台入口与相应操作权限。只获准验证和交回时仍可交这些判断，不越权执行合入，也不把未做的环节报完成。
 
 ## 先走一遍：不复制文档源文件，保留侧栏链接
 
@@ -54,4 +59,4 @@ PSTACK 是本合集的方法基准。各篇先给可普遍采用的做法；标�
 
 这个版本没有覆盖全仓的统一许可声明。复制、改编或分发前，按具体材料的许可及署名核适用范围；若找不到覆盖该材料的许可或其他授权，不把公开可读或别的文件的许可当作授权。
 
-仓内已有单项入口：[两阶段提交模型的许可与署名](assets/examples/two-phase-commit-model-check/README.md)、[arc42 模板的来源与许可](skills/write-architecture-description/references/template-origins.md)、[HtmlSanityCheck 改编](references/htmlsanitycheck-architecture-choices.md)和 [Traffic Pursuit Unit 改编](references/traffic-pursuit-runtime-view.md)的原许可说明。这些说明各管其列明的材料，不覆盖本合集其他主稿、模板或技能。
+仓内已有单项入口：[PR 跟进与栈交付的 PSTACK 改编说明](repository.md#pstack-pr-source)、[两阶段提交模型的许可与署名](assets/examples/two-phase-commit-model-check/README.md)、[arc42 模板的来源与许可](skills/write-architecture-description/references/template-origins.md)、[HtmlSanityCheck 改编](references/htmlsanitycheck-architecture-choices.md)和 [Traffic Pursuit Unit 改编](references/traffic-pursuit-runtime-view.md)的原许可说明。这些说明各管其列明的材料，不覆盖本合集其他主稿、模板或技能。
