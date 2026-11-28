@@ -22,6 +22,7 @@
 - [按旧行为重构](refactor-with-behavior-evidence/SKILL.md)：钉住旧行为，改结构并证同条件等价；独立升级的旧消费者另按兼容过渡。
 - [设计行为测试并判读证据](design-behavior-tests/SKILL.md)：交能判错的用例，获准才从真入口执行；不为此另建项目设施或代接受。
 - [建立或维护项目行为验证设施](manage-behavior-test-facility/SKILL.md)：交可复用的驱动、地图、实驱及清理取证；不借维护改产品。
+- [建立或维护项目形式化验证](manage-formal-verification/SKILL.md)：按实际承诺选方法，建立可复跑项目检查或按源码变化校准；保基线、目标破坏、撤销和逐性质同步。
 - [解释已有形式化验证记录](interpret-formal-verification/SKILL.md)：读固定模型、配置、观察和结论，辨已查范围；不运行工具或代证产品实现。
 - [审查性能比较](review-performance-comparison/SKILL.md)：核可比条件、范围和观察所支持的性能结论；资料不足不代实际度量或决定采用。
 
