@@ -58,14 +58,17 @@
 
 ## 7. 建立和维护项目行为验证设施
 
-**建立的交件**是一份冷读者能按说明定位实际入口、健康检查、操作、取证、清理且可复用的项目本地设施，并非一个空技能目录。读仓自身的真实构建、运行、数据准备、接口和退出方式；枚举约三至五个实际关键功能起步，给每个承诺入口单独写“用户如何到达、驱动、可观察结果、条件和注意”。先在获准的真实入口走通一项：手工路径能由接手者稳定复做，就交明白的步骤；已有相称检查就直接复用；原入口缺可靠驱动、交接易漏关键条件或原证时，才补最小工具。再由交件入口重做同一项，清理后取回原证，未实跑或替代环境未覆盖的部分分别标明。做法见[建立方法](skills/manage-behavior-test-facility/references/build-facility.md)。
+**建立的交件**是一份冷读者能按说明定位实际入口、健康检查、操作、取证、清理且可复用的项目本地设施，并非一个空技能目录。读仓自身的真实构建、运行、数据准备、接口和退出方式；按需求风险与交件范围选要映射的关键功能，给每个承诺入口单独写“用户如何到达、驱动、可观察结果、条件和注意”。用获准的真实入口证明所交路径：手工路径能由接手者稳定复做，就交明白的步骤；已有相称检查就直接复用；原入口缺可靠驱动、交接易漏关键条件或原证时，才补最小工具。再由交件入口复做所选路径，清理后取回原证，未实跑或替代环境未覆盖的部分分别标明。做法见[建立方法](skills/manage-behavior-test-facility/references/build-facility.md)。
 
-**维护的交件**使用同一个功能地图。先核唯一设施和实际范围；核索引、实际代码和每个功能的源线，确需只读分查可用不相互驱动的成员；由实际驱动协调者逐项现场使用，服务/UI按就绪模型串行、短命 CLI 分会话；不在案者能读报告定位每项已跑、有实际尝试但明确前置不可达或受阻。首次／新实例／异常后先做健康检查，卡住重置到已知状态；驱动修复后回原路径，所有失败只清自身副作用，确认原证仍可读。说明漂移修说明、驱动缺口修设施、产品回归交产品，不降预期。整轮只取一个出口：**干净**，范围内地图已核齐且无应交改动，不开分支或 PR；**有变**，地图已核齐、原入口已复证修正且可安全按既有授权交付，整轮至多一个 PR；**受阻**，覆盖、复证、安全或权限还有缺口，不开本轮 PR，即使某项已单独复证也只保其证据。覆盖核齐可包括有证据的不可达和产品失败，不等于全绿。做法见本地[维护方法](skills/manage-behavior-test-facility/references/check-facility.md)。
+**维护现有设施。** 先找当前生效的设施和地图，核委托范围。按真实入口定位说明、驱动和地图，区分说明漂移、驱动缺口与产品回归。修设施不改产品；驱动修正从原入口复证，保清理后仍可读的原证。地图覆盖、产品结果和本次改动能否交审分别记。
+
+- **按实际范围修正。** 从该项入口、依赖和原观察开始，查改动实际影响到哪里；复证本项和受影响的相邻入口。能证明修正独立、相关检查和安全条件已满足、仓库允许本次动作时，就按项目实际约定交审这项修正；全图其它项照实列未核。缺证若落在共享驱动、受影响范围或实际交付前置，则先补证，停相依交付。是否开 PR、如何拆分，依项目的审批、受检对象和改动依赖，不由全图进度或统一数量决定。
+- **按 PSTACK 原法做整图巡检。** 只有实际采用这项方法且委托包含整张本地验证地图时，逐功能查源、实驱并按全图状态结束：干净无分支或 PR，有变以一份获准 PR 交已实证修正，受阻保局部原证但不开该轮 PR。覆盖可包括有原据的不可达与产品失败，不等于全绿。两条路径的检查及停点见[维护方法](skills/manage-behavior-test-facility/references/check-facility.md)。
 
 ## 8. 直接使用与来源
 
 - **设计并判一次行为。** 用[设计行为测试技能](skills/design-behavior-tests/SKILL.md)交验点、用例与可核结果；先做[行为测试练习](references/reading-package-test-exercise.md)，再读[阅读包正反对照](references/reading-package-test-cases.md)。
-- **建立或维护项目设施。** 用[设施技能](skills/manage-behavior-test-facility/SKILL.md)维护可复用驱动和功能地图；先做[设施覆盖练习](references/reading-package-facility-exercise.md)，再看[设施填写示范](references/reading-package-facility-check.md)。[pip 本地命令案例](references/pip-cli-behavior-verification.md)展示怎样把一项真实行为做成可复验步骤。设计测试和建设设施都不自动改产品或发布。
+- **建立或维护项目设施。** 用[设施技能](skills/manage-behavior-test-facility/SKILL.md)建立入口、按受托范围修正，或走已采用的整图巡检；先做[设施覆盖练习](references/reading-package-facility-exercise.md)，再看[设施填写示范](references/reading-package-facility-check.md)。[pip 本地命令案例](references/pip-cli-behavior-verification.md)展示怎样把一项真实行为做成可复验步骤。设计测试和建设设施都不自动改产品或发布。
 - **真实案例。** [英国 GDS 的键盘监测与定点复检](references/gds-keyboard-accessibility-monitoring.md)说明为何静态检查不能代实际入口，以及为何复检原问题不是全站回归。
 - [ISTQB CTFL 4.0.1，第 2、3、4、5 章](https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf)用于层与类型、静态和用例设计、修后与回归及缺陷记录；这不是对所有项目的模板、人数或测试层次强制线。
 - [Cursor PSTACK 固定版的行为断言](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/principle-test-behavior-not-implementation/SKILL.md)、[TDD 的窄触发](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/tdd/SKILL.md)、[设施生成](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/create-verification-skill/SKILL.md)与[维护](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/maintain-verification-skill/SKILL.md)供原意追核。关键操作、异常和退出已用简中独立写入本篇及包内资源；不依赖外链执行，不自动复制或运行上游脚本，不把 Cursor 路径、固定模型或开 PR 变成通用约束。

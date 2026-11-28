@@ -54,6 +54,16 @@
 
 再作两次拆解。第一次写领域实体与关系：谁有稳定身份、哪次操作改变关系、哪些状态组合根本不应允许。第二次写构件职责和依赖：谁拥有内容，谁决定公布，谁读取、谁记操作事实，谁维护读窗。对共享对象标唯一可改变它的权威入口，写出谁可以读、何时读取可能不可靠。在实际不同团队或不同运行域之间，明确一个领域对象是否跨了信任或一致性边界，不用共用目录抹平差异。
 
+<a id="professional-design-views"></a>
+### 影响设计选择时，再查运行条件
+
+上面的构件分工回答“谁负责什么”。若实际托管边界、负载、权限或现有结构会改变做法，再补相应视角；不为了写全章节去设计无关设施。每个相关视角给会改变选择的场景、受影响的对象、证据和待决条件。
+
+- **部署拓扑。** 按相关环境把制品和数据放到真实或拟议的运行节点，标出连接、外部依赖，必要时标哪些节点会一起失效。例如 Reader 扩到两处但共用同一实际存储，不能只凭两个读取入口判断能独立故障。固定部署声明或配置可证预定落位；哪版实际运行、该连接实际可用，要从相应实例和入口另查。
+- **容量与过载。** 写有效工作量、请求大小与种类、并发或期限、实际瓶颈资源和已采用的服务目标；按影响选正常、峰值、更新重叠或失去部分容量的场景。说明资源不足时由谁等待、明确拒绝或按已采用目标降级，哪些结果仍必须正确。只数实例、请求量或有缓存不证明容量；无相称负载或量具的只留假设，给性能与测试相同工作量、实际入口、有效结果和限制资源的验法。
+- **安全与信任。** 标出需保护的内容或操作、经由哪些信任边界、由哪个身份在何处检查读写和授权；列正常允许及容易被放宽的近邻，给可观察的拒绝结果。例如 Reader 可取已公布内容，不因此可以改公布指向；连到同一服务或能看页面不证明可写。保护由实际效果发生处和权威规则决定，界面可见性、网络分组或方案图不能替代验证。
+- **风险与技术债务。** 风险记可能发生的影响、触发、现有防护、谁补哪份证据；技术债记现有结构造成的额外维护、验证或运行代价和可定位原据。已证负担可登记为后来发现的债务；没有同期决定，只不写最初为何如此。对重要项按实际影响排优先，写可取的缓解或下一步但不报已采用；不能把假设、不知道的历史或一般偏好填成已知债务。
+
 ### 把状态、实际动作和消费者接口接起来
 
 1. 写初始条件和每个允许转移：**现状 → 谁在什么前置下执行哪一动作 → 实际在哪处生效 → 哪些状态变化及仍然保持 → 消费者从哪里观察**。区分“准备好了”“确实成为发布状态”“某读者确实读到了”。如果给不出谁能提供这些事实，先保设计条件，不写成当前系统已有。
@@ -115,4 +125,4 @@
 
 - PSTACK 固定提交的[架构探索](https://raw.githubusercontent.com/cursor/plugins/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/architect/SKILL.md)、[独立候选比较](https://raw.githubusercontent.com/cursor/plugins/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/arena/SKILL.md)和[可丢原型](https://raw.githubusercontent.com/cursor/plugins/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/poteto-mode/playbooks/prototype.md)适用条件不同，不将工具、模型名或权限作为普遍工程要求。
 - [HTTP 202 的实际语义](https://www.rfc-editor.org/rfc/rfc9110.html#name-202-accepted)只保证受理、不保证完成；[安全重试](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)说明用原请求身份识别同一意图的条件。[Google AIP-151 的任务错误](https://google.aip.dev/151#errors)区分终态与非终态错误，不为本篇合成例选定协议、浏览器保存和截止规则。
-- [arc42 的构件视图](https://docs.arc42.org/section-5/)帮助读者理解静态分解。[简中架构说明模板](skills/write-architecture-description/assets/templates/architecture-description.md)的改编结构、标题和说明按文件所载的 CC BY-SA 4.0 许可；使用它不会给本篇、接口说明、纸面例或使用者自写的架构内容统一改许可。
+- [arc42 的构件视图](https://docs.arc42.org/section-5/)帮助读者理解静态分解；其[部署](https://docs.arc42.org/section-7/)、[共同设计](https://docs.arc42.org/section-8/)、[质量场景](https://docs.arc42.org/section-10/)和[风险与技术债务](https://docs.arc42.org/section-11/)帮助选择相应视角。[Google SRE 的容量与过载讨论](https://sre.google/sre-book/handling-overload/)说明实际请求工作量与限制资源为什么比简单计数有用，不强加具体拓扑和降级策略。[简中架构说明模板](skills/write-architecture-description/assets/templates/architecture-description.md)的改编结构、标题和说明按文件所载的 CC BY-SA 4.0 许可；使用它不会给本篇、接口说明、纸面例或使用者自写的架构内容统一改许可。

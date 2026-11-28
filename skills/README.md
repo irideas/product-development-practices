@@ -5,7 +5,7 @@
 ## 组织工作、看仓库和保留理由
 
 - [起草或修订工作项契约](draft-work-item-contract/SKILL.md)：给唯一权威实例的拟行范围、效力、交件与验点；不代采用、开工或接受。
-- [判断 Agent 运行能否接续](assess-agent-run-resumption/SKILL.md)：对实际已有运行，核绑定、控制、停证和相依写，交首步或停点；不执行宿主控制。
+- [判断按工作项开始的运行能否接续](assess-agent-run-resumption/SKILL.md)：只读核已有工作项绑定、控制、停证和相依写，交首步或停点。项目不按工作项运行，或只问上次做到哪，走[智能体编排与接续](../agent-orchestration-and-resumption.md#choose-an-actual-task)，不补造契约。
 - [建立仓库入口或只读接手](prepare-repository-entry/SKILL.md)：交阅读／工作入口，判当前仓库实际版本和冲突；不创建托管仓或执行初始化。
 - [完整预推检查](pre-push-checks/SKILL.md)：实际已改且本次明确拟推才核目标、差异、影响与证据；不推送。
 - [编写拉取请求说明](write-pull-request-description/SKILL.md)：为实际拟交差异写评审正文；不自动开 PR、回复或合入。

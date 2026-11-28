@@ -39,7 +39,7 @@
 
 ## 已采用 TypeScript 时：逐条用法与限制
 
-下面只给采用 TypeScript 的项目。按实际编译器、配置、存量风格、运行边界和权威契约选做法；没有采纳语言时按上一节通用判法。下列是纸面应有的行为，不报告已编译或实测。
+下面只给采用 TypeScript 的项目。按实际编译器、配置、存量风格、运行边界和权威契约选做法；没有采纳语言时按上一节通用判法。下列是纸面应有的行为，不报告已编译或实测；若手头采用 TypeScript，可先看[最小代码](#typescript-minimal-example)如何把一个约束落到构造、解析和使用。
 
 1. **用判别字段表达互斥结果。** 例如内部读取结果按 `kind` 区分可用、暂不可用、未知版本，每支只带有语义的必需值；“不可用且带上次标题”可按契约保留显示信息，却不因此变可用。不要为了“没有额外字段”误认结构类型自动提供精确运行时封闭对象；外来字段和版本由解析层处置。〔原技能第 14 行；示例第 28–43 行〕
 2. **给语义原始值不同身份。** 复用现有项目的名义式包裹/品牌策略，并收住构造入口，使同格式的发布请求和会话标识不能互换。品牌不做运行时校验；只有语法的 UUID 判定不能冒作对象类别。手写守卫须能证明其完整声明，否则宁可用显式标签包装与受控构造。不强制 `__brand` 写法。〔第 15 行；示例第 5–26 行〕
@@ -57,6 +57,52 @@
 14. **有错换风险参数用命名对象，不统一改签名。** 两个单位相同但含义各异、多个布尔选项或调用处常读不懂时，优先命名字段并考虑语义类型；例如起点与持续值不能靠位置互换。简单 API、已兼容的公共签名或经证的热路径，不因偏好强改；没测就不声称额外对象分配已造成性能问题。〔第 27 行；示例第 305–328 行〕
 15. **类型验形状，实际测试验结果。** 优先在获准的相称入口用本项目框架检查真实解析、产物及应观察的故障/旧消费者；受限或专为故障隔离时用受控替身，明报覆盖层。只有涉及 UI 承诺才用相称构建验证 UI；有资源生命周期风险时再核释放/泄漏。当前一条功能测试已足够时，不为名词重写设施。〔第 28 行；原 `patterns.md` 未给对应章节〕
 16. **结构化记录能分辨哪件事失败。** 适当保操作标识、数据版本、失败分类和获准链路，收敛重复/噪声并屏蔽原始资料、令牌及敏感字段；排查保同一标识证据，而不是泛泛打印。使用项目已采用的诊断设施，不强制同一 logger，也不把合法 CLI 输出或平台规定输出误当应消除的调试日志。诊断主题继续拥有取证、测量和可观测设计。〔第 29 行；原 `patterns.md` 未给对应章节〕
+
+<a id="typescript-minimal-example"></a>
+### 最小代码：不要把未知报表当作可展示
+
+题设仅有两个已采用的报表读取结果。可展示要带正文，不可展示要带原因；未知外部类别和缺字段都拒在入口，不会变成“不可展示”这个已知结果。输入是本例约定的一版 JSON 解析所得的自有字段。代码用已支持未知字段收窄的 TypeScript（4.9 或以上）和提供 `Object.hasOwn` 的 ES2022 环境；并非项目通用选型。
+
+~~~ts
+type ReportResult =
+  | { kind: "ready"; text: string }
+  | { kind: "unavailable"; reason: string };
+
+function formatReport(result: ReportResult): string {
+  switch (result.kind) {
+    case "ready": return result.text;
+    case "unavailable": return result.reason;
+  }
+  const missing: never = result;
+  throw new Error("未处理的内部报表结果：" + String(missing));
+}
+
+function parseKnownReport(input: unknown): ReportResult | undefined {
+  if (typeof input !== "object" || input === null ||
+      !("kind" in input) || !Object.hasOwn(input, "kind")) {
+    return undefined;
+  }
+
+  if (input.kind === "ready" && "text" in input &&
+      Object.hasOwn(input, "text") && typeof input.text === "string") {
+    return { kind: "ready", text: input.text };
+  }
+  if (input.kind === "unavailable" && "reason" in input &&
+      Object.hasOwn(input, "reason") && typeof input.reason === "string") {
+    return { kind: "unavailable", reason: input.reason };
+  }
+  return undefined;
+}
+
+const usable: ReportResult = { kind: "ready", text: "总计 3 项" };
+formatReport(usable); // "总计 3 项"
+~~~
+
+- **合法构造：** 带正文的 `ready` 可以直接使用；已知 `unavailable` 带原因走相应分支。来自 JSON 的 `ready` 必须先由 `parseKnownReport` 检查，不能强行断言。
+- **无效组合：** 将本例的 `usable` 初值改为 `{ kind: "ready" }`，缺少该分支必需正文，类型检查应拒绝；把这个值从 JSON 交给入口，运行时也不构造成功。不能用一个无关的 `reason` 字段补正文。
+- **内部扩展与外部新值不同：** 若已决定新增内部 `{ kind: "pending"; jobId: string }`，只把它加到联合，`formatReport` 的 `missing` 赋值应因分支未处理而报错。新增响应要按实际约定分别给内部行为和外部版本解析。若只是外部传来 `pending`，当前入口返回 `undefined` 并由调用方按此题的拒绝规则处理，不会让它进入依赖封闭联合的函数。
+
+原理对照微软固定手册的[判别字段与 switch](https://github.com/microsoft/TypeScript-Website/blob/bfee36f956e2f15cc48b5a10516dfd857a1607ba/packages/documentation/copy/en/handbook-v2/Narrowing.md#L657-L665)和[never 穷尽及新增分支](https://github.com/microsoft/TypeScript-Website/blob/bfee36f956e2f15cc48b5a10516dfd857a1607ba/packages/documentation/copy/en/handbook-v2/Narrowing.md#L704-L765)。这是本方重新编写的最小业务代码；用 Node.js 24.22.3 对上述代码去类型后检查了正常、缺字段与未知类别的有限运行结果，没有运行 TypeScript 编译器。编译错误是预期诊断，不是已有编译回执；去类型能运行也不证明类型错误会在项目配置下被检出。
 
 ## 来源与采用边界
 
