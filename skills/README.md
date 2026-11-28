@@ -1,25 +1,39 @@
-# 技能总说明
+# 技能索引
 
-先看本次需要交什么，再打开对应的 `SKILL.md`。每个技能目录可单独取用，模板和参考按该入口提示打开。只需查现有原件时，可以直接给出处和适用范围。
+先按这次要交的结果选入口，再读主稿和固定输入。只问事实或解释约定，不因此启动编写、运行或发布。每个技能的示范路径都不是工具授权。 第一次使用，参看[只读选路和有界委托](../assets/examples/pr-follow-up-and-first-use.md#first-read-only-route)。
 
-## 仓库
+## 组织工作、看仓库和保留理由
 
-- [建立或定位仓库工程入口](prepare-repository-entry/SKILL.md)交仓库根入口草稿，或定位指定提交、维护线或工作树的适用资料。已有资料移址后要核新旧引用是否仍指同一内容，选引用复核。
-- [复核仓库引用及其原所指](verify-repository-references/SKILL.md)沿指定入口或受影响的使用链核对新旧所指，交已核范围和缺口。只需找指定仓库修订的有效入口，选建立或定位仓库工程入口。
-- [写或更新一批 PR 说明](write-pull-request-description/SKILL.md)按实际比较和可读证据交可复制的 PR 正文或局部改段。只问两个版本的差异，直接给所比对象、差异和出处。要核拟写入哪里及能否普通更新，选拟推目标核对。
-- [核单个分支的拟推目标与证据](check-push-target/SKILL.md)针对候选提交和实际写入端点交只读报告，说明完整引用、提交关系和检查证据。要把一批变更写成 PR 正文，选 PR 说明。
+- [起草或修订工作项契约](draft-work-item-contract/SKILL.md)：给唯一权威实例的拟行范围、效力、交件与验点；不代采用、开工或接受。
+- [判断 Agent 运行能否接续](assess-agent-run-resumption/SKILL.md)：对实际已有运行，核绑定、控制、停证和相依写，交首步或停点；不执行宿主控制。
+- [建立仓库入口或只读接手](prepare-repository-entry/SKILL.md)：交阅读／工作入口，判当前仓库实际版本和冲突；不创建托管仓或执行初始化。
+- [完整预推检查](pre-push-checks/SKILL.md)：实际已改且本次明确拟推才核目标、差异、影响与证据；不推送。
+- [编写拉取请求说明](write-pull-request-description/SKILL.md)：为实际拟交差异写评审正文；不自动开 PR、回复或合入。
+- [查明或维护 Agent Note](maintain-agent-notes/SKILL.md)：核长期采用理由、已有范围和后继；不记进度或自行移动。
+- [判归档资格或完成获准移置](archive-agent-note/SKILL.md)：只读可交资格和缺证；实际移置另核许可、双向引用和原义。
 
-## 工程文档
+预推练习中的 reader-bundle-r11 绑定 shared-head-r11，PR 练习同名件绑定 reader-missing-page-r11。两题各用自己的工作头和观察，不可互证。
 
-- [编写需求规格](write-requirements-specification/SKILL.md)从工程材料写出产品或 App 应满足的行为、约束和可判验点。要说明构件职责、相互约定和选定设计，选架构描述。
-- [编写架构描述](write-architecture-description/SKILL.md)按选定设计或可核修订说明边界、职责、接口、关键场景和取舍。只需约定产品在什么条件下应达到什么结果，选需求规格。
+## 从需求、设计到证据
 
-## Scrum
+- [澄清产品目标与需求](clarify-product-requirement/SKILL.md)：交可区分问题、目标、需求及待决定的原据；不写已经定案的外部文种。
+- [比较同一行为承诺的两套设计](compare-behavior-designs/SKILL.md)：固定同样约定，比较真实备选的成立条件、影响与反例；既定设计的一次失败不触发双方案比较。
+- [实现已采用的功能](implement-verified-feature/SKILL.md)：落实确有授权的新行为，分开新增与保留、逐段交实际证据；只读不改。
+- [按旧行为重构](refactor-with-behavior-evidence/SKILL.md)：钉住旧行为，改结构并证同条件等价；独立升级的旧消费者另按兼容过渡。
+- [设计行为测试并判读证据](design-behavior-tests/SKILL.md)：交能判错的用例，获准才从真入口执行；不为此另建项目设施或代接受。
+- [建立或维护项目行为验证设施](manage-behavior-test-facility/SKILL.md)：交可复用的驱动、地图、实驱及清理取证；不借维护改产品。
+- [解释已有形式化验证记录](interpret-formal-verification/SKILL.md)：读固定模型、配置、观察和结论，辨已查范围；不运行工具或代证产品实现。
+- [审查性能比较](review-performance-comparison/SKILL.md)：核可比条件、范围和观察所支持的性能结论；资料不足不代实际度量或决定采用。
 
-- [起草或修订工作项契约](draft-work-item-contract/SKILL.md)从上层目标起草或修订可复制的工作项约定，交范围、依赖、产物、验点和生效范围。给了实物和观察并要判结果时，选验收证据判断。
-- [从验点和实际观察判断结果](assess-sprint-evidence/SKILL.md)按当时有效约定和实际受检记录，分别判断工作项、Sprint Goal、阶段、完成定义或 MVP 的达成、未达与未证。若问题是本来该交什么、怎样验或从何时适用，选工作项契约。
+## 编写或修订实际文种
 
-## Agent Notes
+- [写需求规格](write-requirements-specification/SKILL.md)：把业务及采用约定写成可判规格，不代主持需求选择。
+- [写或核架构描述](write-architecture-description/SKILL.md)：如实表达现行、拟议或已采用的范围、构件和行为。可以说明备选和待决事项，不能把它们写成已采用。委托要求比较或选择架构方案时，走[系统架构与行为设计](../system-architecture-and-behavior-design.md)。
+- [写独立接口规格](write-interface-specification/SKILL.md)：使接口两端遵守同一行为约定；已有主本只需准确引用时不另创。
+- [写运行与恢复说明](write-operating-and-recovery-guide/SKILL.md)：说明实际前置、操作、异常和授权停点；不运行、恢复或发布。
+- [审读或修订专业文稿](edit-technical-document/SKILL.md)：保持现有专业约定，查清读者、条件和证据。若交件是架构责任及行为的专业表达，以架构描述为主，不平行重写。
 
-- [核对或维护 Agent Notes](maintain-agent-notes/SKILL.md)交同期取舍或状态依据，必要时起草或补写同一中文正本。要判断一份已实施记录是否已成为纯历史，选单件归档。
-- [判断或归档一份 Agent Note](archive-agent-note/SKILL.md)交纯历史资格、保留理由及未核范围。实际移址须另获授权，并核外部入口仍指同一 Note、Note 内必要引用仍指原出处。只查状态、订正事实或说明局部替代时，选 Note 维护。
+## 将专业工作编成技能，核升级和取用
+
+- [设计可复用技能](design-reusable-skill/SKILL.md)：判断委托是否值得独立，交触发、步骤、随件及不应路由近邻；不把知识点或同功能换名造新包。
+- [审查技能变更](review-skill-change/SKILL.md)：固定前后实际版，查原目的是不是仍可完成；安装、发现、正文加载、实际取件和结果要分别有证。同模型读稿不代跨家族盲评。

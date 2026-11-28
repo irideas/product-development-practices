@@ -1,26 +1,29 @@
 # 研发规范与实践
 
-> 这是 2026 年 11 月 27 日 07:37 版本的公开评审基准，**未通过评审**，不作为已采用规范或技能使用。此版保留受评材料原貌，仅去除内部附件、私有链接及相应导航。
+> **第 7 版 · v6 送审中。** 本分支当前内容供审查，尚未验收，不是正式发布。
 
-这套资料帮助人和 Agent 建立可追的工程依据、推进可验收的工作，并留下以后还会用到的取舍。拿到 ZIP 后保持目录结构，从这里开始。正文可手工使用；需要 Agent 辅助时按实际任务取用技能。
+一套产品研发的规范与实践，面向承担研发工作的 Agent。先按这次要交的结果读相应主稿，再选能独立委托的技能。遇到共同用词，查[共用术语](shared-terminology.md)；要查某个真实项目是否可动，还要读对应的权威原件和许可，不能从教学例推定。
 
-## 建议阅读顺序
+- [技能索引](skills/README.md)：按交件及停止条件找技能。
+- [案例索引](references/README.md)：真实案例与受控练习分别找，案例不能替代主题主稿。
+- [本合集编制与核对约定](AGENTS.md)：编制、修订或核对本合集时使用。
 
-按一项工作从查依据到留结果的顺序阅读。若只解决其中一个问题，可以直接从对应篇开始。
+## 从产品目标到可验变化
 
-1. [Repository（仓库）](repository.md)｜从正确的仓库、修订或工作树开始。建立实际可用的根入口，定位适用资料与变更证据。
-2. [Engineering Documents（工程文档）](engineering-documents.md)｜写清软件应有什么行为、设计已定什么，以及如何验证和使用。共同规格和独立 App 各管其范围。
-3. [Scrum（敏捷迭代）](scrum.md)｜把 MVP 总目标拆为可验收的阶段和当轮结果，以工作项契约、依赖、实际观察支撑结论和下一轮调整。
-4. [Agent Notes](agent-notes.md)｜迭代中的技术选择以后仍需说明时，保存同期理由与适用范围；已有可读原据足够时直接引用。
+- [产品目标与需求](product-goals-and-requirements.md)：厘清用户要达成的结果，形成并维护需求；交实现做完不表示产品目标实现。
+- [系统架构与行为设计](system-architecture-and-behavior-design.md)：确定构件、状态与依赖，设计失败、并发、接口和兼容；真实采用、设计描述和运行观察分别处理。
+- [功能实现与重构](feature-development-and-refactoring.md)：把采用的改变做成可用结果。新增、保持旧行为和迁移真实消费者按各自证据交件。
+- [测试设计与执行](test-design-and-execution.md)：由采用的约定产生独立预期，以真实入口和条件观察，配置及维护项目行为验证设施。
+- [形式化建模与验证](formal-modeling-and-verification.md)：明确关键规则、模型假设和反例，选择相称工具并核实现映射；有限模型结果不代产品行为。
+- [故障诊断与性能分析](troubleshooting-and-performance-analysis.md)：用可复现信号和最有判力的证据查机理，或在可比工作量和环境下度量性能。
 
-## 从任务找技能和案例
+## 组织研发工作并保留依据
 
-到[技能总说明](skills/README.md)按本次要交的结果选技能。下面的案例也可以直接对读。
+- [Scrum](scrum.md)：把已采用的产品目标组织成 Product Goal、Sprint、可核工作项与实际增量；查适用工作项契约及有权接受。
+- [智能体编排与接续](agent-orchestration-and-resumption.md)：按已生效工作项约定编排并行、等待、汇合、控制与接续；实际接件不等于已行动。
+- [Repository（仓库）](repository.md)：建立仓库的阅读和工作入口，或只读接手已有仓；核仓库、差异、真实制品与接收副本。入口编制不等于创建托管仓、初始化、首次提交或发布。
+- [工程文档](engineering-documents.md)：按需求、架构、接口、操作与恢复等文种写给真实使用者；文稿准确表达既有决定，不替产品或架构作决定。
+- [Agent Notes](agent-notes.md)：保留长期有效的技术决定及理由，按实际范围和结果维护或判断归档。
+- [技能编制与维护](skills-authoring-and-maintenance.md)：判断是否应成包，编写入口与随件，核实际发现、加载和工作结果；只有合适条件才另作盲评。
 
-- **建仓或接手。** 从[建立仓库入口](repository.md#建立仓库入口)或[接手固定修订与工作树](repository.md#接手已有仓库先选读取对象)开始，对读[空仓、固定提交和首页导航](skills/prepare-repository-entry/references/read-existing.md)。
-- **辨别引用所指或核拟推目标。** 看[引用可达但错指](skills/verify-repository-references/references/trace-cases.md)和[多端点、快进及跳过检查](skills/check-push-target/references/target-cases.md)。
-- **写需求或架构。** 对读[同一输入分写需求与架构](engineering-documents.md#从零写出需求和架构依据)及[两 App 如何共享成功对象并处理失败反馈](engineering-documents.md#迭代时改动真正受影响的依据)。
-- **写工作项、排依赖或判验收。** 对读[多工作项与阶段出口](scrum.md#从总目标选一次可检验的共同结果)及[同一套印件和旧约定](skills/assess-sprint-evidence/references/compare-print-evidence.md)。
-- **查当时理由、维护或归档 Note。** 看[分批交付时怎样保同一记录](skills/maintain-agent-notes/references/partial-delivery.md)及[Note 内外引用和目标占用情形](skills/archive-agent-note/references/check-inbound-links.md)。
-
-各技能可单独取其目录。需生成文稿时再打开对应填写件，将示例身份、路径和锚换成真实工程依据。
+例如受托交一个可打开的阅读包：若要澄清什么算完整可读，查需求与架构的有效约定；若已有约定但要判合法运行能否继续，查实际工作项和运行；若问接收端取到哪份制品，查 Repository，再用测试实际观察用户入口。相似名称在练习里可能指不同对象，不交叉用证。
