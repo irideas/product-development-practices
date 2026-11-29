@@ -49,9 +49,9 @@
 
 ## 工作项、智能体与技能
 
-- [规划有依赖的研发工作](plan-dependent-development-work/SKILL.md)：依据适用约定排真实前置、可并行边界、候选与验法；不改契约，不启工。[从目标到可交增量](../09-agile-development.md#from-goal-to-usable-increment)。
+- [规划有依赖的研发工作](plan-dependent-development-work/SKILL.md)：按一件复杂委托或多项有效约定排真实前置、并行边界、候选与验法；不改契约，不启工。[从目标到可交增量](../09-agile-development.md#from-goal-to-usable-increment)。
 - [起草或修订工作项契约](draft-work-item-contract/SKILL.md)：给唯一权威实例的拟议范围、效力、交件与验点；不代采用、开工或接受。[敏捷开发中的工作项契约](../09-agile-development.md#work-item-contract)。
-- [接回普通工作（主稿路线）](../10-agent-orchestration-and-resumption.md#resume-existing-work)：从真实轨迹和成果找回实际结果、剩余与许可，继续适用的工作；不为普通续行造控制协议。
+- [接续一段已有研发工作](continue-development-work/SKILL.md)：据实际成果只读判首步、本人继续或向指定且获准的接手者交接；不排程、不汇合、不控制运行。[接续一件普通工作](../10-agent-orchestration-and-resumption.md#resume-existing-work)。
 - [判断受控运行能否接续](assess-agent-run-resumption/SKILL.md)：仅在已采用相应运行控制时只读核原绑定、写入状况和相依限制。[编排与接续](../10-agent-orchestration-and-resumption.md#check-before-effects)。
 - [汇合多份独立工作的结果](consolidate-work-results/SKILL.md)：取回各件，按委托核查或组装共同候选，交真实依赖、冲突与组合证据，不发派或代接受。[编排与接续](../10-agent-orchestration-and-resumption.md#实践)。
 - [设计、修订可复用技能](design-reusable-skill/SKILL.md)：核可独立委托是否值得成包，交入口、实际随件和近邻判据。[技能编制与维护](../12-skills-authoring-and-maintenance.md#实践)。

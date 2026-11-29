@@ -38,7 +38,7 @@
 用[诊断已观察到的系统故障](skills/diagnose-observed-system-failure/SKILL.md)。先核报告所指入口、原版本与实际效果。若信号来自交付检查，查回执实际验的是候选、合并组合还是队列制品；原头的通过或失败不搬到另一个对象。当同入口的相称基底也坏时，不归咎这次改动；基底正常只缩小疑点，仍要查哪项变化导致偏离。
 
 1. **从同一件事沿职责找第一次失守。** 把输入、生产者的动作和状态、实际输出、接收者看到的结果对起来。分辨结果在生产时就错、交接丢失，还是接收者读到旧版本；这些解释若都会造成同一症状，先查一项会让它们给出不同答案的原件。触发只是让问题显现；诊断要解释为什么该动作在这个条件下违约。最早有证的失守决定下一检查或改动应转给谁；还有能改变处置的解释时，保留其判别条件。
-2. **先读匹配的固定捕获，再决定要不要取新观察。** 记录的采样、时钟、覆盖和构建要对得上。用所属构建的符号解释栈、等待或保持链，拿不到只定位到已有证据的一层。静态代码能证明某入口必然违约时可交该修订的代码缺陷；对不上报告时，现场归因仍未证。确需新信号且具备权限及可安全收口时，才用项目实际入口到达能判对错的终点。相称触发与观察俱足而未见，只报该条件下未见；没开始、入口确实不可达或没到判别点，各按实情交。
+2. **已有固定捕获就先读它；确需新现场信号才另取。** 保原件，核采样、时钟、覆盖同构建。按[固定捕获的判法](skills/diagnose-observed-system-failure/SKILL.md#fixed-runtime-capture)把必要片段整理成可查询的索引，沿实际栈、等待线程或堆保持链收窄。所属构建的符号缺失或对不上，不报具体源码归因。最热处只给可能解释；只有相称的配对捕获或已有独立对照能区分竞争原因，才确认因果。只核已有件不重跑。确需新证据时，另核实际入口、采集许可、干扰和停止条件；从可安全收口的观察分辨假设，不把源码推断或尚未到判别点当现场结论。静态能证明该修订的代码缺陷，但不能对应原报告，则现场归因仍未证。相称触发与观察俱足而未见，只报该条件下未见；没开始、入口确实不可达或没到判别点按实情分别交。
 3. **从原责任线出件。** 有人已经明确接修同一问题及范围，即使还没给候选，也不并开修复。仅调查不算接修；责任未明先回原线核。交最早有证的失守、保留的合法近邻和所需下一项证据。本项目已有记录足用就直接使用，或按技能包内随件整理。
 
 例如 [DSH 固定修订的会话导入器](https://github.com/deepseek-ai/deepseek-harness/blob/b8c33a150423197729cdac73e420b00f2a9ffa6d/packages/experimental/deepseek-chat-import/src/importer.ts#L194-L235)在转换失败与写完日志后挂接调用报错时均可能报告跳过；仅有该报告词，不能判定日志没写，或工作区成员没登记。要分别核同一次的日志和目标成员记录；这里是源码能说明的判别，非现场执行。
@@ -47,7 +47,7 @@
 
 - **影响仍在扩大时，先交有处置权的一方。** 不为取证拖延已有的获准止损。在不妨碍处置时保对象、范围和信号。对方按现行恢复说明操作并从实际入口核哪项能力恢复。恢复的可见结果不能证明原因已除；撤销本次隔离试验也不是对产品回退。需要编制恢复说明用[编写运行与恢复说明](skills/write-operating-and-recovery-guide/SKILL.md)，该入口只交文稿。
 - **已有修复候选时，验它，不竞争写入。** 固定确能对应症状的 PR 或提交、相称修前参照与修后制品；在同入口、触发、环境和观察点核旧坏、新正确，及仍应成立的近邻。现场间歇时按变异和风险择相称次数，可保仍适用的原证。症状消失但没观察到期望结果，不算修好；有证仍坏或条件不足，分别回原工作线。
-- **明确采用 [PSTACK Benny 的已有修复复验](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/automations/benny/skills/reproduce-and-fix-issues/references/verify-existing-fix.md#L7-L89)时保原法条件。** 开放 PR 固定实际基底；已合入必须取紧邻本次修复的上一真实修订，并且能构建、代表旧行为。更早的版本能出错而这个上一修订不能用，不替它，只交窄观察和缺证。从已配置的真实控制入口走同一实际 UI 路径，重置后各取旧两次原失败、新两次原症状消失且正确结果出现，保同入口状态检查及原据；仅编译或测试通过不算。缺适用前置只报未完成原法。未采用此法，不把两次设为通用次数。
+- **明确采用 [PSTACK Benny 的已有修复复验](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/automations/benny/skills/reproduce-and-fix-issues/references/verify-existing-fix.md#L7-L89)时保原法条件。** 开放 PR 固定实际基底；已合入必须取紧邻本次修复的上一真实修订，并且能构建、代表旧行为。更早的版本能出错而这个上一修订不能用，不替它，只交窄观察和缺证。从已配置的真实控制入口走同一实际 UI 路径，重置后各取旧两次原失败、新两次原症状消失且正确结果出现，修前与修后各保实际过程录屏、关键状态截图和同一状态检查；仅编译或测试通过不算。媒体取证未经授权或条件不合时，只交实际可给的较窄判词，不报完整原法。缺适用前置只报未完成原法。未采用此法，不把两次设为通用次数。
 - **机制已证，交原责任线按[03](03-feature-development-and-refactoring.md)实施。** 确无同范围在办修复且获准，才另开实施。实施方用[修复已证缺陷](skills/repair-confirmed-defect/SKILL.md)接原失败、最早失守与有效约定，在范围内出确切候选；跨职责约定先澄清影响。回来复验同一场景和原来合法的近邻，按证据说已解决、仍坏或未证。机制还不清、无许可或达到安全停点时，保已证及下一步，不先改猜测。
 
 <a id="从可比的基线到可以行动的性能判断"></a>
@@ -87,4 +87,5 @@
 ## 专业来源与适用边界
 
 - [Google SRE《Effective Troubleshooting》](https://sre.google/sre-book/effective-troubleshooting/)提供从问题报告、系统行为和可反证假设缩小原因的方法；[《Monitoring Distributed Systems》](https://sre.google/sre-book/monitoring-distributed-systems/)区分内部信号与外部症状、错误与延迟。本篇取其研发取证原则，不规定任何运行团队或监控平台。
+- [PSTACK 固定捕获判读](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/poteto-mode/playbooks/trace-forensics.md)和[现场信号研判](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/poteto-mode/playbooks/runtime-forensics.md)给出缩减、定位和判因的不同前提。这里采用证据判法，不继承上游的宿主、在线改动或操作权限。
 - PSTACK 引用均取同一固定修订，采用范围随实际委托。Hillclimb 与 Perf issue 的包内改编保留 [PSTACK 原 MIT 许可证](skills/improve-measured-performance/assets/licenses/pstack-license.txt)（Copyright (c) 2026 Lauren Tan），并可对照[固定许可原件](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/LICENSE)。

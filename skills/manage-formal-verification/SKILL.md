@@ -13,3 +13,5 @@ description: 为具体项目建立或维护针对一项关键性质的可重复�
 - **先决条件不足**：身份、采用依据、相称工具、隔离或操作许可缺失，只交已核材料、确切缺口和可继续部分。不把范围外的通过补成证据。
 
 项目采用技能时可用[项目检查入口模板](assets/templates/project-check-entry.md)；采用工程脚本、工作流或已有原生入口时，交用法、真实配置、相称证据和调用位置，不另造技能。建立和维护共用[验证与同步回执](assets/templates/check-and-sync-record.md)。空模板不是可安装成品。实际交件写本项目命令、受检物身份、工具、覆盖及原证；首次交付可复用入口、接手条件变化或承担高影响验证时，由非作者按同版实际随件无补讲地核入口与结果。真实代码检查的交法见[真实分数检查](references/bounded-check-example.md)。只有设计、草案或未走通的入口时，据实交状态及缺项，不报项目检查已建立。同版原证足用且本轮只复核原件时，不报本轮重跑。
+
+生成及维护原法分支参照固定 PSTACK [生成形式化验证技能](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/create-formal-verification-skill/SKILL.md)和[维护形式化验证技能](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/maintain-formal-verification-skill/SKILL.md)。相应改编 Copyright (c) 2026 Lauren Tan，随包保[完整 MIT 许可](assets/licenses/pstack-license.txt)；不为其它材料扩大授权。
