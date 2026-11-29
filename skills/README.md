@@ -1,10 +1,11 @@
 # 技能索引
 
-按本次实际需要交的结果选，不按主题名、文件名或示范标题启动。每项先给技能入口，同行主稿说明专业约定及其实际用法。只读、拟稿、获准实施和有权接受分别判断；任何入口都不授予安装、运行、写入或公开权限。只问事实或解释约定时，先答适用依据与证据，不启动整套工作。首次取用可参看[只读选路](../assets/examples/pr-follow-up-and-first-use.md#first-read-only-route)。
+按本次实际需要交的结果选，不按主题名、文件名或示范标题启动。每项先给技能入口，同行主稿说明专业约定及其实际用法。只读、拟稿、获准实施和有权接受分别判断；任何入口都不授予安装、运行、写入或公开权限。只问事实或解释约定时，先答适用依据与证据，不启动整套工作。要理解技能如何实际达成一项结果，可按需看[实践案例](../cases/README.md)；不用先做案例才开展项目工作。
 
 ## 产品和系统：先明确要改变什么
 
 - [复看产品实际成效](review-product-outcomes/SKILL.md)：依据已采用目标和同口径直接结果，分清真正完成、代理信号、总量不足和归因；不取新数据或改线上。[复看实际成效](../01-product-goals-and-requirements.md#复看实际成效并更新已承诺的范围)。
+- [判断产品机会与投入取舍](evaluate-product-opportunity/SKILL.md)：在真实限制下交投入与舍弃的建议、证据及最小补证；不代选择具体产品承诺。[判断机会](../01-product-goals-and-requirements.md#product-opportunity-assessment)。
 - [澄清一项产品需求](clarify-product-requirement/SKILL.md)：从真实反馈交拟目标、可观察结果和待决；仅核已有成效或持续复看走[产品目标与需求](../01-product-goals-and-requirements.md#实践)，不重写需求。
 - [形成可比较的系统行为设计](design-system-behavior/SKILL.md)：目标已知但行为、责任或关键接口未定，交首案、近邻及待决。[系统架构与行为设计](../02-system-architecture-and-behavior-design.md#实践)。
 - [比较同一行为承诺的两套设计](compare-behavior-designs/SKILL.md)：已有两份真实候选，只比较同一组条件、成立与分歧；不把一个现有失败扩成设计竞赛。[系统架构与行为设计](../02-system-architecture-and-behavior-design.md#实践)。
@@ -12,7 +13,8 @@
 ## 实现、测试和分析：交动作或交判断
 
 - [实现已采用的功能](implement-verified-feature/SKILL.md)：落实已采用且本次明确获准的新行为，逐段交真实证据。[功能实现与重构](../03-feature-development-and-refactoring.md#实践)。
-- [核变更影响，或按旧行为重构](refactor-with-behavior-evidence/SKILL.md)：只查影响时交具体风险和未证、不编辑；获准等价重构时，取旧结果和新观察。支撑独立升级调用方的兼容和切换不是等价重构，先走[主稿迁移路线](../03-feature-development-and-refactoring.md#迁真实调用者按条件撤旧)。
+- [审查实际变更影响](review-change-impact/SKILL.md)：从固定的新功能、修复、迁移或重构差分，交机制风险、已排除和未证；仅只读时不运行或修改。[影响审查](../03-feature-development-and-refactoring.md#change-impact-review)。
+- [按旧行为重构](refactor-with-behavior-evidence/SKILL.md)：固定同一行为承诺及旧结果，按权限审保义候选或实施并证实际前后；不接一般新增影响和独立调用方切换。[功能实现与重构](../03-feature-development-and-refactoring.md#实践)。
 - [迁移已有调用方](migrate-existing-consumers/SKILL.md)：按有效新旧约定保护独立升级调用方与在途，交获准批次的候选和观察；不顺手撤旧。[迁移与撤旧条件](../03-feature-development-and-refactoring.md#迁真实调用者按条件撤旧)。
 - [修复已证缺陷](repair-confirmed-defect/SKILL.md)：约定、失败和机制已有相称证据，才按授权做最小修、同条件验证并保合法近邻。[修复已证问题](../03-feature-development-and-refactoring.md#修复已证问题或改进性能)。
 - [设计行为测试或判读现有证据](design-behavior-tests/SKILL.md)：只核既有结果不另开用例、不重跑；有权实查才从真实入口取证。[测试设计与执行](../04-test-design-and-execution.md#实践)。
