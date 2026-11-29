@@ -16,3 +16,5 @@
 仅在采用该版本的严格盲法时，组织者在交题前检查本轮受试 Agent 实际可见的目录、文件和提示，包括名字和它能读取的内容。固定原文的检查项：`eval`、`test`、`judge`、`experiment`、`rubric`、`score`、`compare`、`benchmark`、`candidate`、`arena`。这是候选所见材料的隔离要求，不是整个项目的目录规则；裁判的独立材料与负责人获准读的真实轨迹不交候选，也不借评估扩张读取权限。
 
 能不改任务含义、真实输入和权限，就在隔离副本换掉会泄题的组织者命名或移开额外评估材料，再核候选实际看不到它们。若真实委托必须按原样使用 `test/` 下的文件，去掉或改名会改变任务，就保留该文件和实际要求；不能满足严格原法时，改用获准的较窄对照，说明未满足哪项，不报完整采用。不为比较改名、删除或覆盖项目的原件。
+
+此页的候选隔离与比较做法改编自固定 [PSTACK Eval](https://github.com/cursor/plugins/blob/b7b93c36be9bcc36a74db438e0fd385d660bc559/pstack/skills/poteto-mode/playbooks/eval.md)，Copyright (c) 2026 Lauren Tan；相应部分随包保留[完整 MIT 许可](../licenses/pstack-license.txt)。

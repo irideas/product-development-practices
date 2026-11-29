@@ -32,7 +32,7 @@
 - [写或核架构描述](write-architecture-description/SKILL.md)：写清实际边界、结构、行为、部署及取舍；涉及这些判断的专业审读也由本包，不重开设计。[架构描述](../07-engineering-documents.md#实践)。
 - [写独立接口规格](write-interface-specification/SKILL.md)：让双方据同一行为约定独立实现，待决行为交回设计。[接口规格](../07-engineering-documents.md#实践)。
 - [写运行、排查与恢复说明](write-operating-and-recovery-guide/SKILL.md)：用真实前置和许可写操作、异常、回验、停点，不执行处置。[运行与恢复](../07-engineering-documents.md#实践)。
-- [从实际证据写新工程稿](write-evidence-based-engineering-document/SKILL.md)：技术提案或采用记录、实现／接手／使用说明、已有验证观察、发布或迁移指南；不替技术决定或运行。[从真实委托选文种](../07-engineering-documents.md#从真实委托选文种)。
+- [从实际证据写新工程稿](write-evidence-based-engineering-document/SKILL.md)：技术提案或采用记录、实现／接手／使用说明、验证预期和观察、发布或迁移指南；不替技术决定或运行。[从真实委托选文种](../07-engineering-documents.md#从真实委托选文种)。
 - [审读或修订专业技术稿](edit-technical-document/SKILL.md)：查已有稿是否把事实、范围及行动说明白；不代专业设计复核，也不从无稿直接新写。[专业写作](../07-engineering-documents.md#实践)。
 - [跟进实际拉取请求](follow-up-pull-request/SKILL.md)：一次快照、已获准的指定意见、持续到可交回各走一支，按同头和实际受检对象留实见；不靠旧绿放新头。[已有PR如何选路](../08-repository.md#已有-pr按委托选一条)。
 - [写评审用的拉取请求说明](write-pull-request-description/SKILL.md)：从本次真实差异写可审候选，不开 PR、不回复或合入。[仓库评审与交付](../08-repository.md#实践评审交付和实际接收)。
@@ -49,8 +49,8 @@
 
 ## 工作项、智能体与技能
 
-- [规划有依赖的研发工作](plan-dependent-development-work/SKILL.md)：依据适用约定排真实前置、可并行边界、候选与验法；不改契约，不启工。[从目标到可交增量](../09-scrum.md#5-从-mvp-目标到可交的增量)。
-- [起草或修订工作项契约](draft-work-item-contract/SKILL.md)：给唯一权威实例的拟议范围、效力、交件与验点；不代采用、开工或接受。[工作项契约与 Scrum](../09-scrum.md#work-item-contract)。
+- [规划有依赖的研发工作](plan-dependent-development-work/SKILL.md)：依据适用约定排真实前置、可并行边界、候选与验法；不改契约，不启工。[从目标到可交增量](../09-agile-development.md#from-goal-to-usable-increment)。
+- [起草或修订工作项契约](draft-work-item-contract/SKILL.md)：给唯一权威实例的拟议范围、效力、交件与验点；不代采用、开工或接受。[敏捷开发中的工作项契约](../09-agile-development.md#work-item-contract)。
 - [接回普通工作（主稿路线）](../10-agent-orchestration-and-resumption.md#resume-existing-work)：从真实轨迹和成果找回实际结果、剩余与许可，继续适用的工作；不为普通续行造控制协议。
 - [判断受控运行能否接续](assess-agent-run-resumption/SKILL.md)：仅在已采用相应运行控制时只读核原绑定、写入状况和相依限制。[编排与接续](../10-agent-orchestration-and-resumption.md#check-before-effects)。
 - [汇合多份独立工作的结果](consolidate-work-results/SKILL.md)：取回各件，按委托核查或组装共同候选，交真实依赖、冲突与组合证据，不发派或代接受。[编排与接续](../10-agent-orchestration-and-resumption.md#实践)。
