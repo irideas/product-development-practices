@@ -19,7 +19,7 @@
 - [修复已证缺陷](repair-confirmed-defect/SKILL.md)：约定、失败和机制已有相称证据，才按授权做最小修、同条件验证并保合法近邻。[修复已证问题](../03-feature-development-and-refactoring.md#修复已证问题或改进性能)。
 - [设计、执行或判读行为测试](design-behavior-tests/SKILL.md)：新用例固定独立预期；仅执行已定用例不重设计、不加跑；请求只读时按实际原件判读。[测试设计与执行](../04-test-design-and-execution.md#实践)。
 - [建立或维护项目行为验证设施](manage-behavior-test-facility/SKILL.md)：交可复用的入口、地图、驱动及清理。只核覆盖不重建设施。[测试设计与执行](../04-test-design-and-execution.md#建立和维护项目行为验证设施)。
-- [建立或维护项目形式化验证](manage-formal-verification/SKILL.md)：按实际承诺建立可重跑的项目入口或校准检查；项目原生入口不强制另做技能。[形式化建模与验证](../05-formal-modeling-and-verification.md#实践)。
+- [建立或维护项目形式化验证](manage-formal-verification/SKILL.md)：按实际性质建立或维护模型、代码或证明检查，如实标明方法与范围；直接逐项运行实际函数是有界行为测试。项目原生入口不强制另做技能。[形式化建模与验证](../05-formal-modeling-and-verification.md#实践)。
 - [判读已有形式化验证结果](interpret-formal-verification/SKILL.md)：TLA+ 读同轮模型检查；证明、SMT 或直接代码验证另按实际命题、输入、适用域和原输出判断。不安装或重跑。[形式化建模与验证](../05-formal-modeling-and-verification.md#实践)。
 - [诊断已观察到的系统故障](diagnose-observed-system-failure/SKILL.md)：从原入口判首先失约的环节；按授权只读原据或做相称现场取证、复验现有修复。[定位已经看到的失约](../06-troubleshooting-and-performance-analysis.md#定位已经看到的失约)。
 - [持续改进可测性能](improve-measured-performance/SKILL.md)：固定实际量具、边界与护栏，逐轮验证获准改变及留撤，不代一次测量或旧数字复核。[一处性能修正和持续改进](../06-troubleshooting-and-performance-analysis.md#一处性能修正和持续改进何时分别开展)。
@@ -32,7 +32,7 @@
 - [写或核架构描述](write-architecture-description/SKILL.md)：写清实际边界、结构、行为、部署及取舍；涉及这些判断的专业审读也由本包，不重开设计。[架构描述](../07-engineering-documents.md#实践)。
 - [写独立接口规格](write-interface-specification/SKILL.md)：让双方据同一行为约定独立实现，待决行为交回设计。[接口规格](../07-engineering-documents.md#实践)。
 - [写运行、排查与恢复说明](write-operating-and-recovery-guide/SKILL.md)：用真实前置和许可写操作、异常、回验、停点，不执行处置。[运行与恢复](../07-engineering-documents.md#实践)。
-- [从实际证据写新工程稿](write-evidence-based-engineering-document/SKILL.md)：技术提案或采用记录、实现／接手／使用说明、验证预期和观察、发布或迁移指南；不替技术决定或运行。[从真实委托选文种](../07-engineering-documents.md#从真实委托选文种)。
+- [从实际证据写新工程稿](write-evidence-based-engineering-document/SKILL.md)：技术提案或采用记录、实现／接手／使用说明、已有验点和观察、发行差异和经核实的过渡说明；可整理已验证步骤，不另定技术步骤或执行。[从真实委托选文种](../07-engineering-documents.md#从真实委托选文种)。
 - [审读或修订专业技术稿](edit-technical-document/SKILL.md)：查已有稿是否把事实、范围及行动说明白；不代专业设计复核，也不从无稿直接新写。[专业写作](../07-engineering-documents.md#实践)。
 - [跟进实际拉取请求](follow-up-pull-request/SKILL.md)：一次快照、已获准的指定意见、持续到可交回各走一支，按同头和实际受检对象留实见；不靠旧绿放新头。[已有PR如何选路](../08-repository.md#已有-pr按委托选一条)。
 - [写评审用的拉取请求说明](write-pull-request-description/SKILL.md)：从本次真实差异写可审候选，不开 PR、不回复或合入。[仓库评审与交付](../08-repository.md#实践评审交付和实际接收)。
