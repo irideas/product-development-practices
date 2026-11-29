@@ -30,5 +30,5 @@
 ### 选读：pip 的本地文件摘要，只示范一项行为取证
 
 - **身份、启动与就绪**：Linux 上已有 Python 3.12.14 和 pip 26.2.2；从隔离目录以 `python -I -B -m pip --isolated --disable-pip-version-check --version` 确认版本及实际安装位置。版本不符或输入不可读时记受阻，不安装、不替换版本。关闭外联和输入，临时 HOME、配置、缓存与产物隔离。
-- **真实入口与预期**：用 `printf '%s' hello > hashable` 备五字节本地文件。在同一命令上加 `--no-cache-dir --no-input --no-color`，分别调用 `hash hashable`、`hash -a sha512 hashable`、`hash -a invalidname hashable`。正常输出应为指定文件及对应摘要，以同文件的 `sha256sum` 或 `sha512sum` 独立核；非法值必须被命令明确拒绝，不能把启动失败认成拒绝通过。
+- **真实入口与预期**：用 `printf '%s' hello > hashable` 备五字节本地文件。沿用前一步的 Python/pip 及隔离选项，移去 `--version`，加 `--no-cache-dir --no-input --no-color`，分别调用 `hash hashable`、`hash -a sha512 hashable`、`hash -a invalidname hashable`。正常输出应为指定文件及对应摘要，以同文件的 `sha256sum` 或 `sha512sum` 独立核；非法值须被命令明确拒绝。固定 pip 26.2.2 的[命令文档](https://github.com/pypa/pip/blob/b3b696fe2122f2339d782517559bfade2cb6b879/docs/html/cli/pip_hash.rst)和[功能测试](https://github.com/pypa/pip/blob/b3b696fe2122f2339d782517559bfade2cb6b879/tests/functional/test_hash.py)提供行为依据，不能代本次原输出。
 - **取证、清理与覆盖**：分别保存实际命令、标准输出、标准错误、退出和独立摘要，工作目录外复读证据后只清理本轮输入和临时目录。这一填写示意引用既有运行，未验用新项目的程序化设施。既有报告的观察仅支持默认 SHA-256、显式 SHA-512（均退出 0）和非法值拒绝（退出 2、无标准输出）。此例未重跑，SHA-384、其它平台/版本和其它命令未覆盖，不报全图通过。

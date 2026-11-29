@@ -81,11 +81,15 @@ scripts/                      已采用的维护、构建或核验入口
 
 从该对象查真正采用的根与局部规则，以及工作目录实际读到的依赖和入口。列已提交、暂存、未暂存和相干未跟踪事项；例如固定版规格与未提交草稿不同，应分别给两者事实，只有有效采用依据能决定后续遵循哪条。接手多工作树时核真实基底、差异及是否仍被使用；合并状态、祖先关系和目标实际内容须按项目合入方式对读。保来源不明或仍承载唯一工作的对象。到适用入口、应保内容、冲突和缺口就可交只读成果；清理、修订、推前及发出是其它受托动作。只读旧提交或归档材料不启动预推。
 
+例如接手固定 DSH：[Web 清单](https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/apps/web/package.json#L33-L45)、[Desktop 清单](https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/apps/desktop/package.json#L58-L86)与[提供方清单](https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/packages/client/ui-primitives/package.json#L2-L24)只能证声明和公开入口的配置。沿[Web 启动](https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/packages/client/web/src/boot.ts#L59-L79)到[静态注册](https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/packages/client/web/src/seed.ts#L9-L49)，可见共享包的值进入模块表；Desktop 从[导入](https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/apps/desktop/src/client/WelcomePage.tsx#L2-L7)到[欢迎页分支](https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/apps/desktop/src/client/WelcomePage.tsx#L169-L177)实际在源码调用该包的组件。两条源码证据都不证明制品已包含它或用户已走到这一路。若要退出旧入口，另用[现有消费者迁移](skills/migrate-existing-consumers/SKILL.md)核仍有效的支持、受影响端及真正的接用证据。
+
 ### 实践：维护引用与提交检查
 
 #### 内容换址后，核读者还能得到同一个答案
 
 用[搬移引用并核其原义](skills/move-reference-preserving-meaning/SKILL.md)固定前后版本、实际引用者、解析位置与要答的问题。查来链和所移动文件自己的去链；机器入口追实际触发、工作目录、参数解析及读到的配置或对象。目标可开而答错，是未达；缺原答项或无读权，标未证。静态追踪只证静态关系；实际消费或运行须取该入口的相称证据。只核不改，受托保义换址也不顺改承诺或归档长期记录。
+
+固定 DSH 的[旧 RFC](https://github.com/deepseek-ai/deepseek-harness/blob/87683733458632ea952d64affcb2cb39bdbfc50e/docs/rfc/implemented/architecture/2026-06-11-microkernel-event-taxonomy.md#L21-L25)以文字指向[旧架构表](https://github.com/deepseek-ai/deepseek-harness/blob/87683733458632ea952d64affcb2cb39bdbfc50e/docs/architecture.md#L215-L224)；[合入后 RFC](https://github.com/deepseek-ai/deepseek-harness/blob/734ffcc8a26c80340276d4bfbd4e72604f207584/docs/rfc/implemented/architecture/2026-06-11-microkernel-event-taxonomy.md#L21-L25)的相对链接从其所在目录解析至 [Cookbook 的新表](https://github.com/deepseek-ai/deepseek-harness/blob/734ffcc8a26c80340276d4bfbd4e72604f207584/docs/cookbook/extension-cookbook.md#L86-L95)。两表都用继续执行事件与提醒机制回答 `/goal` 的扩展映射；若落在同页的运行示例，只打开了页面，未回答原问题。这是对固定原件的一项读回，不证明其它引用已改或功能已运行；两个修订使用同一份 [BSD-3-Clause 许可](https://github.com/deepseek-ai/deepseek-harness/blob/734ffcc8a26c80340276d4bfbd4e72604f207584/LICENSE)。
 
 #### 建立和维护能防复发的检查
 
