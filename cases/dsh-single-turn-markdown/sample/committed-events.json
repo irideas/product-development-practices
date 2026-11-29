@@ -1,0 +1,265 @@
+[
+  {
+    "type": "session/title",
+    "seq": 1,
+    "time": 0,
+    "data": {
+      "title": "WHOLE-SESSION-METADATA"
+    }
+  },
+  {
+    "type": "turn/start",
+    "seq": 2,
+    "time": 0,
+    "data": {
+      "turn": 1
+    }
+  },
+  {
+    "type": "step/start",
+    "seq": 3,
+    "time": 0,
+    "data": {
+      "turn": 1,
+      "step": 1
+    }
+  },
+  {
+    "type": "user/message",
+    "seq": 4,
+    "time": 0,
+    "data": {
+      "id": "u1",
+      "role": "user",
+      "source": {
+        "kind": "user"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "OUTSIDE-TURN: compare the green bins."
+        }
+      ]
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "assistant/message",
+    "seq": 5,
+    "time": 0,
+    "data": {
+      "turn": 1,
+      "step": 1,
+      "message": {
+        "role": "assistant",
+        "provider": "test-provider",
+        "model": "fixture-model",
+        "content": [
+          {
+            "type": "text",
+            "text": "OUTSIDE-ANSWER: not part of the handoff."
+          }
+        ]
+      },
+      "stream": []
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "step/end",
+    "seq": 6,
+    "time": 0,
+    "data": {
+      "turn": 1,
+      "step": 1
+    }
+  },
+  {
+    "type": "turn/end",
+    "seq": 7,
+    "time": 0,
+    "data": {
+      "turn": 1,
+      "reason": {
+        "kind": "completed"
+      }
+    }
+  },
+  {
+    "type": "turn/start",
+    "seq": 8,
+    "time": 0,
+    "data": {
+      "turn": 2
+    }
+  },
+  {
+    "type": "step/start",
+    "seq": 9,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 1
+    }
+  },
+  {
+    "type": "system/message",
+    "seq": 10,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 1,
+      "message": {
+        "role": "system",
+        "content": [
+          {
+            "type": "text",
+            "text": "INVISIBLE-SYSTEM-FIXTURE"
+          }
+        ]
+      }
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "user/message",
+    "seq": 11,
+    "time": 0,
+    "data": {
+      "id": "u2",
+      "role": "user",
+      "source": {
+        "kind": "user"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Inspect synthetic inventory."
+        }
+      ]
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "assistant/message",
+    "seq": 12,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 1,
+      "message": {
+        "role": "assistant",
+        "provider": "test-provider",
+        "model": "fixture-model",
+        "content": [
+          {
+            "type": "reasoning",
+            "text": "INVISIBLE-REASONING-FIXTURE"
+          },
+          {
+            "type": "tool-call",
+            "id": "demo-count-2",
+            "name": "read_demo_count",
+            "arguments": "{\"item\":\"blue\"}"
+          }
+        ]
+      },
+      "stream": []
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "tool/call",
+    "seq": 13,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 1,
+      "callId": "demo-count-2",
+      "name": "read_demo_count",
+      "arguments": "{\"item\":\"blue\"}"
+    }
+  },
+  {
+    "type": "tool/result",
+    "seq": 14,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 1,
+      "message": {
+        "role": "tool",
+        "toolCallId": "demo-count-2",
+        "toolName": "read_demo_count",
+        "content": [
+          {
+            "type": "text",
+            "text": "SELECTED-COUNT=7"
+          }
+        ],
+        "isError": false
+      }
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "step/end",
+    "seq": 15,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 1
+    }
+  },
+  {
+    "type": "step/start",
+    "seq": 16,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 2
+    }
+  },
+  {
+    "type": "assistant/message",
+    "seq": 17,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 2,
+      "message": {
+        "role": "assistant",
+        "provider": "test-provider",
+        "model": "fixture-model",
+        "content": [
+          {
+            "type": "text",
+            "text": "SELECTED-FINAL: seven units."
+          }
+        ]
+      },
+      "stream": []
+    },
+    "surfaceOp": "append"
+  },
+  {
+    "type": "step/end",
+    "seq": 18,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "step": 2
+    }
+  },
+  {
+    "type": "turn/end",
+    "seq": 19,
+    "time": 0,
+    "data": {
+      "turn": 2,
+      "reason": {
+        "kind": "completed"
+      }
+    }
+  }
+]

@@ -27,8 +27,16 @@
 - 仅 PSTACK 整图巡检填整轮出口：〔干净：全图齐、无改动、无分支/PR；有变：全图齐、实证安全获准的修正以一份 PR 交；受阻：不能完轮或不能安全获准交付、不发本轮 PR〕，局部复证及缺口可另附。
 - 证据不可读或没有执行许可时，明确交的是设计／静态对读，不报已验设施或产品接受。
 
-### 选读：pip 的本地文件摘要，只示范一项行为取证
+### 选读：用 pip 的本地摘要命令说明一项验法
 
-- **身份、启动与就绪**：Linux 上已有 Python 3.12.14 和 pip 26.2.2；从隔离目录以 `python -I -B -m pip --isolated --disable-pip-version-check --version` 确认版本及实际安装位置。版本不符或输入不可读时记受阻，不安装、不替换版本。关闭外联和输入，临时 HOME、配置、缓存与产物隔离。
-- **真实入口与预期**：用 `printf '%s' hello > hashable` 备五字节本地文件。沿用前一步的 Python/pip 及隔离选项，移去 `--version`，加 `--no-cache-dir --no-input --no-color`，分别调用 `hash hashable`、`hash -a sha512 hashable`、`hash -a invalidname hashable`。正常输出应为指定文件及对应摘要，以同文件的 `sha256sum` 或 `sha512sum` 独立核；非法值须被命令明确拒绝。固定 pip 26.2.2 的[命令文档](https://github.com/pypa/pip/blob/b3b696fe2122f2339d782517559bfade2cb6b879/docs/html/cli/pip_hash.rst)和[功能测试](https://github.com/pypa/pip/blob/b3b696fe2122f2339d782517559bfade2cb6b879/tests/functional/test_hash.py)提供行为依据，不能代本次原输出。
-- **取证、清理与覆盖**：分别保存实际命令、标准输出、标准错误、退出和独立摘要，工作目录外复读证据后只清理本轮输入和临时目录。这一填写示意引用既有运行，未验用新项目的程序化设施。既有报告的观察仅支持默认 SHA-256、显式 SHA-512（均退出 0）和非法值拒绝（退出 2、无标准输出）。此例未重跑，SHA-384、其它平台/版本和其它命令未覆盖，不报全图通过。
+**只给可执行步骤和需核的结果，不是历史运行回执。** 目标是让接手人区分默认算法、显式选用另一算法与拒绝无效算法。要重复此固定版本的验法，先在获准且隔离的本地工作目录确认已经装有相应 Python 与 pip 26.2.2，记解释器、实际库位置和版本。不匹配即记受阻，不安装或替换；隔离 HOME、配置、缓存和临时文件，禁止外联。
+
+~~~sh
+python -I -B -m pip --isolated --disable-pip-version-check --version
+printf '%s' hello > hashable
+python -I -B -m pip --isolated --disable-pip-version-check --no-cache-dir --no-input --no-color hash hashable
+python -I -B -m pip --isolated --disable-pip-version-check --no-cache-dir --no-input --no-color hash -a sha512 hashable
+python -I -B -m pip --isolated --disable-pip-version-check --no-cache-dir --no-input --no-color hash -a invalidname hashable
+~~~
+
+默认和显式选用两条分别对照同一五字节文件的独立 SHA-256、SHA-512 值，例如用已有的 sha256sum、sha512sum；无效值要看命令在正确入口明确拒绝，不能把未启动或找不到文件算成拒绝。固定 pip 26.2.2 的[命令文档](https://github.com/pypa/pip/blob/b3b696fe2122f2339d782517559bfade2cb6b879/docs/html/cli/pip_hash.rst)和[功能测试](https://github.com/pypa/pip/blob/b3b696fe2122f2339d782517559bfade2cb6b879/tests/functional/test_hash.py)给行为依据，不是实际输出。执行人分别保实际版本、命令、退出、原流和独立摘要，在工作目录外回读，再只清理本轮文件。未绑定完整旧运行记录，不列既有通过或退出结论；这个手工验法也不证明项目程序化设施或其它功能已验。
