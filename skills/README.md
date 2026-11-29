@@ -17,13 +17,13 @@
 - [按旧行为重构](refactor-with-behavior-evidence/SKILL.md)：固定同一行为承诺及旧结果，按权限审保义候选或实施并证实际前后；不接一般新增影响和独立调用方切换。[功能实现与重构](../03-feature-development-and-refactoring.md#实践)。
 - [迁移已有调用方](migrate-existing-consumers/SKILL.md)：按有效新旧约定保护独立升级调用方与在途，交获准批次的候选和观察；不顺手撤旧。[迁移与撤旧条件](../03-feature-development-and-refactoring.md#迁真实调用者按条件撤旧)。
 - [修复已证缺陷](repair-confirmed-defect/SKILL.md)：约定、失败和机制已有相称证据，才按授权做最小修、同条件验证并保合法近邻。[修复已证问题](../03-feature-development-and-refactoring.md#修复已证问题或改进性能)。
-- [设计行为测试或判读现有证据](design-behavior-tests/SKILL.md)：只核既有结果不另开用例、不重跑；有权实查才从真实入口取证。[测试设计与执行](../04-test-design-and-execution.md#实践)。
+- [设计、执行或判读行为测试](design-behavior-tests/SKILL.md)：新用例固定独立预期；仅执行已定用例不重设计、不加跑；请求只读时按实际原件判读。[测试设计与执行](../04-test-design-and-execution.md#实践)。
 - [建立或维护项目行为验证设施](manage-behavior-test-facility/SKILL.md)：交可复用的入口、地图、驱动及清理。只核覆盖不重建设施。[测试设计与执行](../04-test-design-and-execution.md#建立和维护项目行为验证设施)。
 - [建立或维护项目形式化验证](manage-formal-verification/SKILL.md)：按实际承诺建立可重跑的项目入口或校准检查；项目原生入口不强制另做技能。[形式化建模与验证](../05-formal-modeling-and-verification.md#实践)。
-- [解释已有 TLA+ 模型检查记录](interpret-formal-verification/SKILL.md)：按同轮模型、配置、TLC 或投影原件判读反例、覆盖和未证，不重跑。[选用 TLA+ 时怎样检查和读结果](../05-formal-modeling-and-verification.md#实践)。
-- [诊断已观察到的系统故障](diagnose-observed-system-failure/SKILL.md)：从原入口判首先失约的环节；按授权只读原据或做相称现场取证、复验现有修复。[从故障观察到相称的修复依据](../06-troubleshooting-and-performance-analysis.md#从故障观察到相称的修复依据)。
-- [持续改进可测性能](improve-measured-performance/SKILL.md)：固定实际量具、边界与护栏，逐轮验证获准改变及留撤，不代一次测量或旧数字复核。[单次定位与持续试验](../06-troubleshooting-and-performance-analysis.md#单次定位与持续试验不是一个停法)。
-- [量测实际系统性能](measure-system-performance/SKILL.md)：新取数据时，从获准真实入口做明确的一次粗估、核采用预算，或公平比较两个真实候选；仅复核已有结果不运行。[从可比的基线到可以行动的性能判断](../06-troubleshooting-and-performance-analysis.md#从可比的基线到可以行动的性能判断)。
+- [判读已有形式化验证结果](interpret-formal-verification/SKILL.md)：TLA+ 读同轮模型检查；证明、SMT 或直接代码验证另按实际命题、输入、适用域和原输出判断。不安装或重跑。[形式化建模与验证](../05-formal-modeling-and-verification.md#实践)。
+- [诊断已观察到的系统故障](diagnose-observed-system-failure/SKILL.md)：从原入口判首先失约的环节；按授权只读原据或做相称现场取证、复验现有修复。[定位已经看到的失约](../06-troubleshooting-and-performance-analysis.md#定位已经看到的失约)。
+- [持续改进可测性能](improve-measured-performance/SKILL.md)：固定实际量具、边界与护栏，逐轮验证获准改变及留撤，不代一次测量或旧数字复核。[一处性能修正和持续改进](../06-troubleshooting-and-performance-analysis.md#一处性能修正和持续改进何时分别开展)。
+- [量测实际系统性能](measure-system-performance/SKILL.md)：新取数据时，从获准真实入口做明确的一次粗估、核采用预算，或公平比较两个真实候选；仅复核已有结果不运行。[取得一组新的性能量测](../06-troubleshooting-and-performance-analysis.md#取得一组新的性能量测)。
 - [复核已有性能证据](review-performance-comparison/SKILL.md)：只读复核已有的一侧粗估、实际采用的预算，或同口径比较原件；不新测。需要先定位故障或新做测量时，不走只读复核，见[故障诊断与性能分析](../06-troubleshooting-and-performance-analysis.md#实践)。
 
 ## 研发文档：把已知专业内容写成可用的文种
