@@ -37,25 +37,53 @@ function outsideBlocks(text) {
   let previousBlank = true;
   let previousQuoteDepth = 0;
   const listContentColumns = [];
+  const priorVisible = [];
   const columns = text => [...text].reduce((count, char) => count + (char === '\t' ? 4 - count % 4 : 1), 0);
-  return lines.map(line => {
+  // Bounded ordinary paragraphs: block starters cannot complete an
+  // unfinished span in a previous paragraph. Same-line spans work in all lines.
+  const paragraphLine = line => line.trim() &&
+    !/^[ \t]{0,3}(?:>|#{1,6}(?:[ \t]|$)|(?:[-+*]|\d{1,9}[.)])[ \t]+|\x60{3,}|~{3,}|<|(?:={2,}|-{2,}|_{3,}|\*{3,})[ \t]*$|\[[^\]\n]+\]:)/.test(line);
+  function commentScanLine(line, index) {
+    if (!line.includes('<!--')) return line;
+    if (comment || !paragraphLine(line)) return withoutCodeSpans(line);
+    let from = index, to = index + 1;
+    while (from > 0 && paragraphLine(priorVisible[from - 1])) from--;
+    while (to < lines.length && paragraphLine(lines[to])) to++;
+    const paragraph = [...priorVisible.slice(from, index), line, ...lines.slice(index + 1, to)].join('\n');
+    return withoutCodeSpans(paragraph).split('\n')[index - from];
+  }
+  function visibleLine(line, index) {
     const quote = line.match(/^(?:[ \t]{0,3}>[ \t]?)+/)?.[0] || '';
     const depth = quote.split('>').length - 1;
     let body = line.slice(quote.length);
+    if (fence) {
+      // A fence is local to the quote/list container that opened it.
+      // Additional '>' characters inside the fence are literal code.
+      let fenceBody;
+      if (depth >= fence.depth) {
+        const prefix = fence.depth === 0 ? '' :
+          quote.match(new RegExp('^(?:[ \\t]{0,3}>[ \\t]?){' + fence.depth + '}'))[0];
+        fenceBody = line.slice(prefix.length);
+      }
+      if (line.trim() && (fenceBody === undefined || (fenceBody.trim() &&
+          columns(fenceBody.match(/^[ \t]*/)[0]) < fence.container))) {
+        // Reconsider this same line as ordinary Markdown in the parent.
+        fence = undefined;
+        previousBlank = true;
+      } else {
+        const close = fenceBody?.match(/^[ \t]*(\x60{3,}|~{3,})[ \t]*$/);
+        if (close && close[1][0] === fence.mark[0] && close[1].length >= fence.mark.length) {
+          fence = undefined;
+          previousBlank = true;
+        }
+        return blanks(line);
+      }
+    }
     if (body.trim() && depth !== previousQuoteDepth) {
       listContentColumns.length = 0;
       indentedCode = false;
       previousBlank = true;
       previousQuoteDepth = depth;
-    }
-    if (fence && depth !== fence.depth && body.trim()) fence = undefined;
-    if (fence) {
-      const close = body.match(/^[ \t]*(\x60{3,}|~{3,})[ \t]*$/);
-      if (close && close[1][0] === fence.mark[0] && close[1].length >= fence.mark.length) {
-        fence = undefined;
-        previousBlank = true;
-      }
-      return blanks(line);
     }
     if (!comment && body.trim()) {
       const indent = columns(body.match(/^[ \t]*/)[0]);
@@ -84,11 +112,11 @@ function outsideBlocks(text) {
       body = body.replace(/^[ \t]*(?:[-+*]|\d+[.)])[ \t]+/, '');
       const open = body.match(/^[ \t]*(\x60{3,}|~{3,})(.*)$/);
       if (open && (open[1][0] !== '\x60' || !open[2].includes('\x60'))) {
-        fence = { mark: open[1], depth };
+        fence = { mark: open[1], depth, container: listContentColumns.at(-1) || 0 };
         return blanks(line);
       }
     }
-    const noCode = line.includes('<!--') ? withoutCodeSpans(line) : line;
+    const noCode = commentScanLine(line, index);
     let visible = '', at = 0;
     while (at < line.length) {
       if (comment) {
@@ -109,6 +137,11 @@ function outsideBlocks(text) {
       }
     }
     previousBlank = !visible.slice(quote.length).trim();
+    return visible;
+  }
+  return lines.map((line, index) => {
+    const visible = visibleLine(line, index);
+    priorVisible.push(visible);
     return visible;
   }).join('\n');
 }
